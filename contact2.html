@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | TOYO Toys</title>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        /* --- 1. CORE RESET & VARIABLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --neon-green: #00ff9d;
+            --neon-green-dim: rgba(0, 255, 157, 0.1);
+            --primary-dark: #0a0e27;
+            --card-dark: #111827;
+            --text: #ffffff;
+            --muted: #9ca3af;
+            --font: 'Poppins', sans-serif;
+            --accent-red: #e60012;
+            --smooth-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        body {
+            font-family: var(--font);
+            background: radial-gradient(circle at top right, #1a2342, #0a0e27);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0e27; }
+        ::-webkit-scrollbar-thumb { background: var(--neon-green); border-radius: 4px; }
+
+        /* --- NAVIGATION --- */
+        #main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 157, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-logo i {
+            font-size: 2rem;
+            color: var(--accent-red);
+            text-shadow: 0 0 15px rgba(230, 0, 18, 0.5);
+        }
+
+        .nav-logo span {
+            color: var(--neon-green);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-green);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-green);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- 3. MAIN CONTAINER --- */
+        .contact-wrapper {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 100px 20px 60px;
+        }
+
+        .contact-card {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background Glow Element */
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0,255,157,0.1), transparent 70%);
+            z-index: -1;
+        }
+
+        /* --- 4. TYPOGRAPHY & TITLES --- */
+        .contact-title {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .contact-subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        /* --- 5. GRID LAYOUT --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        /* --- 6. LEFT SIDE (INFO) --- */
+        .info-box {
+            background: rgba(10, 14, 39, 0.6);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 25px;
+            transition: transform 0.4s var(--smooth-ease), box-shadow 0.4s ease;
+        }
+
+        .info-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 157, 0.1);
+            border-color: rgba(0, 255, 157, 0.3);
+        }
+
+        .info-box h3 {
+            color: var(--neon-green);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-box p { color: var(--muted); line-height: 1.8; }
+        .info-box a { color: #fff; text-decoration: none; transition: 0.3s; }
+        .info-box a:hover { color: var(--neon-green); }
+
+        /* Map Styling */
+        .map-container {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            height: 250px;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: grayscale(100%) invert(92%) contrast(83%);
+            transition: filter 0.5s ease;
+        }
+        .map-container:hover iframe {
+            filter: none;
+        }
+
+        /* --- 7. RIGHT SIDE (FORM) --- */
+        .form-box {
+            padding: 10px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            font-size: 1rem;
+            font-family: var(--font);
+            outline: none;
+            transition: all 0.3s var(--smooth-ease);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--neon-green);
+            background: rgba(0, 255, 157, 0.05);
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.1);
+            transform: scale(1.01);
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 18px;
+            background: var(--neon-green);
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.4s var(--smooth-ease);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .contact-form button:hover:not(:disabled) {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 10px 40px rgba(0, 255, 157, 0.4);
+            background: #fff;
+        }
+
+        .contact-form button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(0,0,0,0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary-dark);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* --- 8. SUCCESS MODAL --- */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+        }
+
+        .success-message {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: #1f2937;
+            padding: 40px;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 20px;
+            border: 1px solid var(--neon-green);
+            text-align: center;
+            box-shadow: 0 0 50px rgba(0, 255, 157, 0.2);
+            z-index: 2001;
+        }
+
+        .success-icon {
+            font-size: 50px;
+            color: var(--neon-green);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .success-message h2 { color: white; margin-bottom: 10px; }
+        .success-message button {
+            margin-top: 20px;
+            padding: 10px 30px;
+            background: var(--neon-green);
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .success-message button:hover { transform: scale(1.1); }
+
+        /* --- FOOTER --- */
+        .main-footer {
+            background: linear-gradient(180deg, #0a0a0a 0%, #050505 100%);
+            border-top: 2px solid var(--neon-green);
+            padding: 60px 0 30px;
+            margin-top: 80px;
+            position: relative;
+            box-shadow: 0 -10px 40px rgba(0, 255, 157, 0.1);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.5fr 2fr 1fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .footer-logo i {
+            font-size: 2rem;
+            color: var(--accent-red);
+            text-shadow: 0 0 15px rgba(230, 0, 18, 0.5);
+        }
+
+        .footer-logo span span {
+            color: var(--neon-green);
+        }
+
+        .footer-tagline {
+            color: #888;
+            font-size: 0.95rem;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .social-link:hover {
+            background: var(--neon-green);
+            border-color: var(--neon-green);
+            color: black;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 255, 157, 0.4);
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .link-column h4 {
+            color: var(--neon-green);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .link-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--accent-red);
+            box-shadow: 0 0 10px var(--accent-red);
+        }
+
+        .link-column ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link-column a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .link-column a::before {
+            content: '›';
+            color: var(--neon-green);
+            font-size: 1.2rem;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .link-column a:hover {
+            color: var(--neon-green);
+            padding-left: 5px;
+        }
+
+        .link-column a:hover::before {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .footer-newsletter {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid #222;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .footer-newsletter h4 {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .footer-newsletter p {
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 12px 15px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 10px rgba(0, 255, 157, 0.2);
+        }
+
+        .newsletter-form button {
+            background: linear-gradient(135deg, var(--neon-green), #00cc7a);
+            border: none;
+            border-radius: 8px;
+            width: 45px;
+            color: black;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 255, 157, 0.4);
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #333, transparent);
+            margin: 30px 0;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-payment {
+            display: flex;
+            gap: 15px;
+            font-size: 2rem;
+            color: #444;
+        }
+
+        .footer-payment i {
+            transition: all 0.3s ease;
+        }
+
+        .footer-payment i:hover {
+            color: var(--neon-green);
+            transform: scale(1.1);
+        }
+
+        .footer-copyright {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            color: #444;
+            font-size: 0.85rem;
+        }
+
+        .footer-legal a {
+            color: #888;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-legal a:hover {
+            color: var(--neon-green);
+        }
+
+        .back-to-top {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-green), #00cc7a);
+            border: 3px solid #0a0a0a;
+            color: black;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0, 255, 157, 0.4);
+        }
+
+        .back-to-top:hover {
+            transform: translateX(-50%) translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 157, 0.6);
+        }
+
+        /* --- 9. RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+            }
+            .footer-newsletter {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 14, 39, 0.98);
+                flex-direction: column;
+                padding: 20px;
+                gap: 20px;
+                border-bottom: 1px solid rgba(0, 255, 157, 0.2);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .contact-grid { 
+                grid-template-columns: 1fr; 
+                gap: 30px; 
+            }
+            .contact-card { 
+                padding: 30px 20px; 
+            }
+            .contact-title { 
+                font-size: 36px; 
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .footer-links {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .link-column h4::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header id="main-header" data-aos="fade-down" data-aos-duration="1000">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <i class="fas fa-gamepad"></i>
+                TOYO<span>TOYS</span>
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                  <li><a href="index.html">Home</a></li>
+                <li><a href="wwe/wwe.html">WWE</a></li>
+                <li><a href="/marvels/index.html">Marvel</a></li>
+                <li><a href="lego/lego.htm">LEGO</a></li>
+                <li><a href="HOT WHEELS/index.html">Hot Wheels</a></li>
+                <li><a href="contact2.html">Contact</a></li>
+            </ul>
+
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="contact-wrapper">
+        <div class="contact-card" data-aos="zoom-out-up" data-aos-duration="1200">
+
+            <h1 class="contact-title" data-aos="fade-down" data-aos-delay="200">Get In Touch</h1>
+            <p class="contact-subtitle" data-aos="fade-up" data-aos-delay="300">We'd love to hear from you 💬</p>
+
+            <div class="contact-grid">
+
+                <div class="left-col">
+                    <div class="info-box" data-aos="fade-right" data-aos-delay="400">
+                        <h3><i class="fas fa-map-marker-alt"></i> Visit Us</h3>
+                        <p>
+                            TOYO Toys Pvt. Ltd.<br>
+                            North Nazimabad Block H<br>
+                            Karachi, Pakistan
+                        </p>
+                    </div>
+
+                    <div class="info-box" data-aos="fade-right" data-aos-delay="500">
+                         <h3><i class="fas fa-envelope"></i> Email Us</h3>
+                         <p><a href="mailto:info@toyatoys.com">info@toyatoys.com</a></p>
+                    </div>
+
+                    <div class="map-container" data-aos="zoom-in" data-aos-delay="600">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d115802.73030232534!2d67.019183!3d24.908487!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e76c70500e9%3A0x6b8665b6d514032d!2sNorth%20Nazimabad%20Town%2C%20Karachi%2C%20Karachi%20City%2C%20Sindh%2C%20Pakistan!5e0!3m2!1sen!2s!4v1628156687421!5m2!1sen!2s" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <div class="right-col">
+                    <div class="form-box" data-aos="fade-left" data-aos-delay="700">
+                        <form class="contact-form" id="contactForm">
+                            <input type="text" id="name" placeholder="Your Name" required data-aos="fade-up" data-aos-delay="800">
+                            <input type="email" id="email" placeholder="Your Email" required data-aos="fade-up" data-aos-delay="900">
+                            <input type="text" id="subject" placeholder="Subject" required data-aos="fade-up" data-aos-delay="1000">
+                            <textarea id="message" rows="5" placeholder="Write your message here..." required data-aos="fade-up" data-aos-delay="1100"></textarea>
+                            
+                            <button type="submit" data-aos="zoom-in" data-aos-delay="1200">
+                                <span class="btn-text">Send Message</span>
+                                <i class="fas fa-paper-plane btn-icon" style="margin-left:8px;"></i>
+                                <div class="spinner"></div>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="success-message" id="success">
+        <i class="fas fa-check-circle success-icon"></i>
+        <h2>Message Sent!</h2>
+        <p>Thanks for contacting TOYO Toys. We will get back to you shortly.</p>
+        <button onclick="closeMsg()">Great!</button>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i class="fas fa-gamepad"></i>
+                        <span>TOYO<span>TOYS</span></span>
+                    </div>
+                    <p class="footer-tagline">Play. Create. Inspire.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <div class="link-column">
+                        <h4>Shop</h4>
+                        <ul>
+                            <li><a href="#">New Arrivals</a></li>
+                            <li><a href="#">Best Sellers</a></li>
+                            <li><a href="#">Action Figures</a></li>
+                            <li><a href="#">Building Blocks</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="link-column">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Shipping Info</a></li>
+                            <li><a href="#">Returns</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="link-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press</a></li>
+                            <li><a href="#">Affiliates</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-newsletter">
+                    <h4>Join The Club</h4>
+                    <p>Subscribe for exclusive drops & offers</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); showNotification('Subscribed successfully!');">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <div class="footer-bottom">
+                <div class="footer-payment">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fas fa-university"></i>
+                </div>
+                
+                <div class="footer-copyright">
+                    <p>&copy; 2024 TOYO Toys Collection. All rights reserved.</p>
+                </div>
+
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+
+        <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 50,
+            mirror: false,
+            anchorPlacement: 'top-bottom',
+            startEvent: 'DOMContentLoaded'
+        });
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Form Handling
+        $("#contactForm").submit(function(e){
+            e.preventDefault();
+            
+            const btn = $(this).find('button');
+            const btnText = btn.find('.btn-text');
+            const btnIcon = btn.find('.btn-icon');
+            const spinner = btn.find('.spinner');
+            
+            // Show loading state
+            btn.prop('disabled', true);
+            btnText.text('Sending...');
+            btnIcon.hide();
+            spinner.show();
+            
+            // Simulate sending (remove setTimeout in production and use actual AJAX)
+            setTimeout(function() {
+                // Reset button
+                btn.prop('disabled', false);
+                btnText.text('Send Message');
+                btnIcon.show();
+                spinner.hide();
+                
+                // Show success modal
+                $("#overlay").fadeIn(300);
+                $("#success").css("display", "block").hide().slideDown(400);
+                
+                // Reset form
+                $("#contactForm")[0].reset();
+            }, 1500);
+        });
+
+        function closeMsg(){
+            $("#success").slideUp(300, function() {
+                $("#overlay").fadeOut(300);
+            });
+        }
+
+        $("#overlay").click(closeMsg);
+
+        // Header scroll effect
+        $(window).scroll(function() {
+            if ($(this).scrollTop() > 50) {
+                $('#main-header').css('background', 'rgba(10, 14, 39, 0.98)');
+            } else {
+                $('#main-header').css('background', 'rgba(10, 14, 39, 0.95)');
+            }
+        });
+
+        // Notification function for newsletter
+        function showNotification(message) {
+            alert(message);
+        }
+    </script>
+
+</body>
+</html>

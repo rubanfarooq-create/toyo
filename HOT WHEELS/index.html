@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hot Wheels Collection - Premium Die-Cast Cars</title>
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- AOS Animation -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+    :root {
+        --neon-green: #00ff9d;
+        --neon-dim: rgba(0, 255, 157, 0.2);
+        --bg-body: #050505;
+        --bg-glass: rgba(20, 20, 20, 0.95);
+        --text-main: #ffffff;
+        --text-muted: #a0a0a0;
+        --accent-red: #E60012;
+        --accent-blue: #2563eb;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #0f172a, #020617);
+        color: #e5e7eb;
+        overflow-x: hidden;
+    }
+
+    /* ===== ENHANCED HEADER & NAVIGATION ===== */
+    header {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 40px;
+        background: rgba(13, 13, 13, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 2px solid var(--neon-green);
+        box-shadow: 0 0 20px rgba(0, 255, 157, 0.2);
+        z-index: 1000;
+    }
+
+    .logo-container { display: flex; align-items: center; }
+    .logo { 
+        display: flex; 
+        align-items: center; 
+        text-decoration: none; 
+        gap: 10px;
+    }
+    .logo i {
+        font-size: 2.5rem;
+        color: var(--accent-red);
+        text-shadow: 0 0 10px rgba(230, 0, 18, 0.5);
+    }
+    .logo-text {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: white;
+        letter-spacing: 1px;
+    }
+    .logo-text span { color: var(--neon-green); }
+
+    /* Navigation Center */
+    nav { flex: 1; display: flex; justify-content: center; }
+    nav ul { 
+        display: flex; 
+        list-style: none; 
+        gap: 35px; 
+        align-items: center; 
+    }
+    nav a {
+        color: #e0e0e0; 
+        text-decoration: none; 
+        font-size: 0.95rem;
+        font-weight: 600; 
+        letter-spacing: 1px; 
+        transition: all 0.3s ease;
+        position: relative; 
+        text-transform: uppercase;
+    }
+    nav a:hover { color: var(--neon-green); letter-spacing: 2px; }
+    nav a::after {
+        content: ''; 
+        position: absolute; 
+        width: 0%; 
+        height: 2px;
+        bottom: -5px; 
+        left: 0; 
+        background: var(--neon-green);
+        box-shadow: 0 0 10px var(--neon-green); 
+        transition: width 0.3s ease;
+    }
+    nav a:hover::after { width: 100%; }
+
+    /* Search Bar */
+    .search-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        margin-right: 20px;
+    }
+    .search-input {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(0, 255, 157, 0.3);
+        border-radius: 25px;
+        padding: 8px 15px 8px 35px;
+        color: white;
+        width: 200px;
+        transition: all 0.3s ease;
+        font-family: 'Poppins', sans-serif;
+    }
+    .search-input:focus {
+        outline: none;
+        width: 250px;
+        border-color: var(--neon-green);
+        box-shadow: 0 0 15px rgba(0, 255, 157, 0.3);
+    }
+    .search-input::placeholder { color: #888; }
+    .search-icon {
+        position: absolute;
+        left: 12px;
+        color: var(--neon-green);
+    }
+
+    /* OTT Dropdown */
+    .ott-dropdown { 
+        position: relative; 
+        display: flex; 
+        align-items: center;
+        margin-right: 15px;
+    }
+    .ott-trigger {
+        background: #1a1a1a; 
+        border: 1px solid #333; 
+        color: #fff;
+        cursor: pointer; 
+        padding: 10px 15px; 
+        border-radius: 10px; 
+        transition: 0.3s;
+        display: flex; 
+        align-items: center; 
+        justify-content: center;
+        gap: 8px;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+    }
+    .ott-trigger:hover, .ott-dropdown.active .ott-trigger {
+        color: var(--neon-green); 
+        border-color: var(--neon-green);
+        box-shadow: 0 0 10px rgba(0, 255, 157, 0.2);
+    }
+    .ottBOX {
+        position: absolute; 
+        top: 65px; 
+        right: 0; 
+        width: 550px;
+        background: #111; 
+        border: 1px solid #333; 
+        border-radius: 20px;
+        padding: 20px; 
+        display: grid; 
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px; 
+        z-index: 1000; 
+        opacity: 0; 
+        visibility: hidden;
+        transform: translateY(-20px) scale(0.9); 
+        transition: all 0.4s ease;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+    }
+    .ott-dropdown.active .ottBOX { 
+        opacity: 1; 
+        visibility: visible; 
+        transform: translateY(0) scale(1); 
+    }
+    
+    .setOTT {
+        background: #1a1a1a; 
+        border: 1px solid #222; 
+        border-radius: 12px;
+        height: 110px; 
+        overflow: hidden; 
+        display: flex; 
+        cursor: pointer; 
+        transition: 0.3s;
+        position: relative;
+    }
+    .setOTT:hover { 
+        border-color: var(--neon-green); 
+        transform: translateY(-5px); 
+    }
+    .setOTT-img { 
+        width: 100%; 
+        height: 100%; 
+        object-fit: cover; 
+        transition: transform 0.5s; 
+    }
+    .setOTT:hover .setOTT-img { 
+        transform: scale(1.1); 
+    }
+    .setOTT-label {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+        padding: 15px 10px 10px;
+        color: white;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    /* Cart Button */
+    .cart-btn {
+        position: relative;
+        background: rgba(0, 255, 157, 0.1);
+        border: 1px solid var(--neon-green);
+        color: var(--neon-green);
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .cart-btn:hover {
+        background: var(--neon-green);
+        color: black;
+        transform: scale(1.1);
+        box-shadow: 0 0 20px rgba(0, 255, 157, 0.5);
+    }
+    .cart-count {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: var(--accent-red);
+        color: white;
+        font-size: 0.7rem;
+        font-weight: bold;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: pulse 2s infinite;
+    }
+
+    /* Cart Sidebar */
+    .cart-sidebar {
+        position: fixed;
+        top: 0;
+        right: -400px;
+        width: 400px;
+        height: 100vh;
+        background: rgba(13, 13, 13, 0.98);
+        backdrop-filter: blur(10px);
+        border-left: 2px solid var(--neon-green);
+        z-index: 2000;
+        transition: right 0.4s ease;
+        display: flex;
+        flex-direction: column;
+    }
+    .cart-sidebar.active { right: 0; }
+    .cart-header {
+        padding: 20px;
+        border-bottom: 1px solid #333;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .cart-header h2 { color: var(--neon-green); font-size: 1.3rem; }
+    .close-cart {
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .close-cart:hover { color: var(--neon-green); transform: rotate(90deg); }
+    
+    .cart-items {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+    }
+    .empty-cart {
+        text-align: center;
+        color: #666;
+        margin-top: 50px;
+    }
+    .empty-cart i { font-size: 3rem; margin-bottom: 15px; color: #333; }
+    
+    .cart-item {
+        display: flex;
+        gap: 15px;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #333;
+        transition: 0.3s;
+    }
+    .cart-item:hover { border-color: var(--neon-green); }
+    .cart-item img {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+        background: white;
+        border-radius: 5px;
+    }
+    .cart-item-details { flex: 1; }
+    .cart-item-name { font-weight: 600; color: white; font-size: 0.9rem; }
+    .cart-item-price { color: var(--neon-green); font-weight: bold; margin-top: 5px; }
+    .remove-item {
+        background: transparent;
+        border: none;
+        color: #ff4444;
+        cursor: pointer;
+        font-size: 1.1rem;
+        transition: 0.3s;
+    }
+    .remove-item:hover { transform: scale(1.2); }
+    
+    .cart-footer {
+        padding: 20px;
+        border-top: 1px solid #333;
+        background: rgba(0, 0, 0, 0.3);
+    }
+    .cart-total {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+    .checkout-btn {
+        width: 100%;
+        background: linear-gradient(135deg, var(--neon-green), #00cc7a);
+        color: black;
+        border: none;
+        padding: 15px;
+        border-radius: 10px;
+        font-weight: bold;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .checkout-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 255, 157, 0.4);
+    }
+
+    /* Overlay */
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(5px);
+        z-index: 1999;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+    .overlay.active { opacity: 1; visibility: visible; }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+        position: relative;
+        width: 100%;
+        height: 700px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+    .hero-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+    }
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(230, 0, 18, 0.4), rgba(0, 0, 0, 0.7));
+        z-index: 2;
+    }
+    .hero-content {
+        position: relative;
+        z-index: 3;
+        text-align: center;
+        color: white;
+        animation: slideDown 0.8s ease;
+    }
+    .hero-content h1 {
+        font-size: 60px;
+        font-weight: 800;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        line-height: 1.2;
+    }
+    .hero-content h1 span {
+        background: linear-gradient(135deg, var(--accent-red), var(--neon-green));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .hero-content p {
+        font-size: 20px;
+        color: #e0e0e0;
+        margin-bottom: 30px;
+        font-weight: 300;
+    }
+    .hero-btns {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        margin-bottom: 40px;
+    }
+    .hero-main-btn, .hero-alt-btn {
+        padding: 15px 40px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 14px;
+    }
+    .hero-main-btn {
+        background: linear-gradient(135deg, var(--accent-red), #ff4444);
+        color: white;
+        box-shadow: 0 10px 30px rgba(230, 0, 18, 0.3);
+    }
+    .hero-main-btn:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 15px 40px rgba(230, 0, 18, 0.5);
+    }
+    .hero-alt-btn {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+    }
+    .hero-alt-btn:hover {
+        background: white;
+        color: var(--accent-red);
+        transform: translateY(-3px);
+    }
+
+    /* ===== BRAND FILTER BAR ===== */
+    .brand-filter-bar {
+        position: relative;
+        z-index: 4;
+        background: transparent;
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 20px;
+    }
+    .brand-filter-title {
+        font-size: 0.9rem;
+        color: #aaa;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+    .brand-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .brand-btn {
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid transparent;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'Poppins', sans-serif;
+    }
+    .brand-btn:hover, .brand-btn.active {
+        background: rgba(0, 255, 157, 0.2);
+        border-color: var(--neon-green);
+        color: var(--neon-green);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(0, 255, 157, 0.3);
+    }
+    .brand-btn i { font-size: 1.1rem; }
+
+    /* ===== PRODUCTS GRID ===== */
+    .container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 35px;
+        max-width: 1400px;
+        margin: 60px auto;
+        padding: 0 20px;
+    }
+
+    .product-card {
+        background: linear-gradient(180deg, #111827, #020617);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, .6);
+        transition: all 0.4s ease;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid transparent;
+        position: relative;
+        overflow: hidden;
+    }
+    .product-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        transition: left 0.7s;
+    }
+    .product-card:hover::before { left: 100%; }
+    .product-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(230, 0, 18, 0.3);
+        border-color: rgba(230, 0, 18, 0.5);
+    }
+    .product-card.hidden { 
+        opacity: 0; 
+        transform: scale(0.8); 
+        pointer-events: none;
+    }
+    
+    .p-img {
+        width: 100%;
+        height: 200px;
+        object-fit: contain;
+        background: transparent;
+        border-radius: 10px;
+        padding: 10px;
+        margin-bottom: 15px;
+        transition: transform 0.3s ease;
+    }
+    .product-card:hover .p-img { transform: scale(1.1); }
+    
+    .brand-badge {
+        background: linear-gradient(90deg, var(--accent-red), #ff4444);
+        color: #fff;
+        padding: 4px 12px;
+        font-size: 0.7rem;
+        font-weight: bold;
+        border-radius: 20px;
+        width: fit-content;
+        box-shadow: 0 0 10px rgba(230, 0, 18, 0.5);
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .product-card h3 { 
+        color: #f8fafc; 
+        font-size: 1.1rem; 
+        margin: 10px 0;
+        font-weight: 600;
+    }
+    .product-card p { 
+        color: #9ca3af; 
+        font-size: 0.9rem; 
+        margin-bottom: 15px; 
+        line-height: 1.4;
+        flex: 1;
+    }
+    .price-tag {
+        color: var(--neon-green);
+        font-size: 1.3rem;
+        font-weight: bold;
+        margin-bottom: 15px;
+        display: block;
+    }
+    
+    .card-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: auto;
+    }
+    .doc-link {
+        flex: 1;
+        text-align: center;
+        background: transparent;
+        color: var(--neon-green);
+        text-decoration: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        transition: all 0.3s ease;
+        border: 1px solid var(--neon-green);
+    }
+    .doc-link:hover {
+        background: var(--neon-green);
+        color: black;
+        box-shadow: 0 0 15px rgba(0, 255, 157, 0.4);
+    }
+    
+    .add-to-cart-btn {
+        flex: 1;
+        background: linear-gradient(135deg, var(--accent-red), #ff4444);
+        color: white;
+        text-decoration: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        border: none;
+        cursor: pointer;
+        transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        overflow: hidden;
+    }
+    .add-to-cart-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(230, 0, 18, 0.5);
+    }
+    .add-to-cart-btn.added {
+        background: linear-gradient(135deg, var(--neon-green), #00cc7a);
+        color: black;
+    }
+
+    /* ===== AI CHAT WINDOW ===== */
+    .ai-chat-window {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 380px;
+        height: 550px;
+        max-height: 80vh;
+        background: var(--bg-glass);
+        backdrop-filter: blur(10px);
+        border: 1px solid #333;
+        border-radius: 20px;
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        z-index: 2000;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    }
+    .ai-header {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #333;
+    }
+    .ai-header-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .ai-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--neon-green), #00cc7a);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        color: black;
+    }
+    .ai-header span { 
+        color: var(--text-main); 
+        font-weight: 600; 
+        font-size: 1rem;
+    }
+    .ai-header small { color: var(--neon-green); font-size: 0.75rem; }
+    .ai-close-btn {
+        background: transparent;
+        border: none;
+        color: #fff;
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .ai-close-btn:hover { color: var(--neon-green); transform: rotate(90deg); }
+    
+    .ai-body {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    .ai-body::-webkit-scrollbar { width: 6px; }
+    .ai-body::-webkit-scrollbar-track { background: #111; }
+    .ai-body::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+    
+    .ai-msg {
+        background: #1e1e1e;
+        color: #e0e0e0;
+        padding: 12px 16px;
+        border-radius: 15px;
+        border-bottom-left-radius: 5px;
+        font-size: 0.9rem;
+        max-width: 85%;
+        border-left: 3px solid var(--neon-green);
+        animation: fadeIn 0.3s ease;
+        line-height: 1.4;
+    }
+    .user-msg {
+        background: linear-gradient(135deg, var(--neon-green), #00cc7a);
+        color: #000;
+        align-self: flex-end;
+        border-bottom-left-radius: 15px;
+        border-bottom-right-radius: 5px;
+        border-left: none;
+        font-weight: 500;
+    }
+    .ai-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 5px;
+    }
+    .ai-options button {
+        background: transparent;
+        border: 1px solid var(--neon-green);
+        color: var(--neon-green);
+        padding: 8px 16px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 0.8rem;
+        transition: all 0.3s ease;
+        font-family: 'Poppins', sans-serif;
+    }
+    .ai-options button:hover {
+        background: var(--neon-green);
+        color: black;
+        transform: translateY(-2px);
+    }
+
+    /* AI Trigger Button */
+    .ai-fab {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--neon-green), #00cc7a);
+        border: none;
+        color: black;
+        font-size: 1.5rem;
+        cursor: pointer;
+        box-shadow: 0 5px 20px rgba(0, 255, 157, 0.4);
+        transition: all 0.3s ease;
+        z-index: 1999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .ai-fab:hover {
+        transform: scale(1.1) rotate(10deg);
+        box-shadow: 0 8px 30px rgba(0, 255, 157, 0.6);
+    }
+    .ai-fab.hidden { display: none; }
+
+    /* ===== NOTIFICATION ===== */
+    .notification {
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: linear-gradient(135deg, var(--neon-green), #00cc7a);
+        color: black;
+        padding: 15px 25px;
+        border-radius: 10px;
+        font-weight: 600;
+        z-index: 10000;
+        animation: slideIn 0.3s ease;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .notification.error {
+        background: #ff4444;
+        color: white;
+    }
+
+    /* ===== FOOTER ===== */
+    .main-footer {
+        background: linear-gradient(180deg, #0a0a0a 0%, #050505 100%);
+        border-top: 2px solid var(--neon-green);
+        padding: 60px 0 30px;
+        margin-top: 80px;
+        position: relative;
+        box-shadow: 0 -10px 40px rgba(0, 255, 157, 0.1);
+    }
+
+    .footer-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .footer-top {
+        display: grid;
+        grid-template-columns: 1.5fr 2fr 1fr;
+        gap: 50px;
+        margin-bottom: 40px;
+    }
+
+    .footer-brand {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .footer-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: white;
+    }
+
+    .footer-logo i {
+        font-size: 2rem;
+        color: var(--accent-red);
+        text-shadow: 0 0 15px rgba(230, 0, 18, 0.5);
+    }
+
+    .footer-logo span span {
+        color: var(--neon-green);
+    }
+
+    .footer-tagline {
+        color: #888;
+        font-size: 0.95rem;
+        font-style: italic;
+        letter-spacing: 1px;
+    }
+
+    .footer-social {
+        display: flex;
+        gap: 12px;
+    }
+
+    .social-link {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid #333;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #888;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+    }
+
+    .social-link:hover {
+        background: var(--neon-green);
+        border-color: var(--neon-green);
+        color: black;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 255, 157, 0.4);
+    }
+
+    .footer-links {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+
+    .link-column h4 {
+        color: var(--neon-green);
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        padding-bottom: 10px;
+    }
+
+    .link-column h4::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 40px;
+        height: 2px;
+        background: var(--accent-red);
+        box-shadow: 0 0 10px var(--accent-red);
+    }
+
+    .link-column ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .link-column a {
+        color: #888;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .link-column a::before {
+        content: '›';
+        color: var(--neon-green);
+        font-size: 1.2rem;
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: all 0.3s ease;
+    }
+
+    .link-column a:hover {
+        color: var(--neon-green);
+        padding-left: 5px;
+    }
+
+    .link-column a:hover::before {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .footer-newsletter {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid #222;
+        border-radius: 15px;
+        padding: 25px;
+    }
+
+    .footer-newsletter h4 {
+        color: white;
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+    }
+
+    .footer-newsletter p {
+        color: #666;
+        font-size: 0.85rem;
+        margin-bottom: 15px;
+    }
+
+    .newsletter-form {
+        display: flex;
+        gap: 10px;
+    }
+
+    .newsletter-form input {
+        flex: 1;
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid #333;
+        border-radius: 8px;
+        padding: 12px 15px;
+        color: white;
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+
+    .newsletter-form input:focus {
+        outline: none;
+        border-color: var(--neon-green);
+        box-shadow: 0 0 10px rgba(0, 255, 157, 0.2);
+    }
+
+    .newsletter-form button {
+        background: linear-gradient(135deg, var(--neon-green), #00cc7a);
+        border: none;
+        border-radius: 8px;
+        width: 45px;
+        color: black;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+    }
+
+    .newsletter-form button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0, 255, 157, 0.4);
+    }
+
+    .footer-divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #333, transparent);
+        margin: 30px 0;
+    }
+
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .footer-payment {
+        display: flex;
+        gap: 15px;
+        font-size: 2rem;
+        color: #444;
+    }
+
+    .footer-payment i {
+        transition: all 0.3s ease;
+    }
+
+    .footer-payment i:hover {
+        color: var(--neon-green);
+        transform: scale(1.1);
+    }
+
+    .footer-copyright {
+        color: #666;
+        font-size: 0.85rem;
+    }
+
+    .footer-legal {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        color: #444;
+        font-size: 0.85rem;
+    }
+
+    .footer-legal a {
+        color: #888;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .footer-legal a:hover {
+        color: var(--neon-green);
+    }
+
+    .back-to-top {
+        position: absolute;
+        top: -25px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--neon-green), #00cc7a);
+        border: 3px solid #0a0a0a;
+        color: black;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 5px 20px rgba(0, 255, 157, 0.4);
+    }
+
+    .back-to-top:hover {
+        transform: translateX(-50%) translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 255, 157, 0.6);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width: 1024px) {
+        .container { grid-template-columns: repeat(2, 1fr); }
+        nav { display: none; }
+        .search-input { width: 150px; }
+        .ottBOX { width: 350px; grid-template-columns: 1fr; }
+        .footer-top { grid-template-columns: 1fr 1fr; }
+        .footer-newsletter { grid-column: 1 / -1; }
+    }
+    @media(max-width: 768px) {
+        header { padding: 0 20px; }
+        .hero-content h1 { font-size: 40px; }
+        .brand-buttons { gap: 10px; }
+        .brand-btn { padding: 10px 20px; font-size: 0.8rem; }
+        .container { grid-template-columns: 1fr; }
+        .cart-sidebar { width: 100%; right: -100%; }
+        .ai-chat-window { 
+            width: 90%; 
+            height: 70vh; 
+            right: 5%; 
+            bottom: 80px;
+        }
+        .footer-top { grid-template-columns: 1fr; gap: 40px; }
+        .footer-links { grid-template-columns: 1fr; text-align: center; }
+        .link-column h4::after { left: 50%; transform: translateX(-50%); }
+        .footer-bottom { flex-direction: column; text-align: center; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Overlay for cart -->
+<div class="overlay" onclick="closeAllDrawers()"></div>
+
+<!-- ===== ENHANCED HEADER WITH OTT BOX ===== -->
+<header>
+    <div class="logo-container">
+        <a href="#" class="logo">
+            <i class="fas fa-fire"></i>
+            <span class="logo-text">HOT<span>WHEELS</span></span>
+        </a>
+    </div>
+
+    <nav>
+       <ul id="main-nav-list">
+                <li><a href="/index.html">Home</a></li>
+                <li><a href="/wwe/wwe.html">WWE</a></li>
+                <li><a href="/marvels/index.html">Marvel</a></li>
+                <li><a href="/lego/lego.htm">LEGO</a></li>
+                <li><a href="HOT WHEELS/index.html">Hot Wheels</a></li>
+                <li><a href="/contact2.html">Contact</a></li>
+            </ul>
+    </nav>
+
+    <div class="search-container">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" class="search-input" placeholder="Search cars..." id="searchInput" onkeyup="searchProducts()">
+    </div>
+
+    <!-- OTT Dropdown -->
+    <div class="ott-dropdown" id="ottDropdown">
+        <button class="ott-trigger" onclick="toggleOTT()">
+            <i class="fas fa-th-large"></i> Collections
+        </button>
+         <div class="ottBOX">
+                    <div class="setOTT" onclick="window.location.href='/marvels/index.html'">
+                        <img src="https://images.alphacoders.com/695/695898.jpg" class="setOTT-img" alt="Marvel Collection">
+                    </div>
+                    <div class="setOTT" onclick="window.location.href='/wwe/wwe.html'">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmh6QvQgh-MFjv2QG8iuAXdCYfDvMqPPq2xg&s" class="setOTT-img" alt="WWE Collection">
+                    </div>
+                    <div class="setOTT" onclick="window.location.href='/lego/lego.htm'">
+                        <img src="https://advertising.walmart.com/thunder/assets/media-service/wcnp-prod/images/c8b688e8-8c3c-494a-ad17-ef1d2d5a9fb0/36f3a755-58cd-4872-af75-175cf04b3871.jpeg" class="setOTT-img" alt="LEGO Collection">
+                    </div>
+                    <div class="setOTT" onclick="window.location.href='/hot wheels/index.html'">
+                        <img src="https://www.highreshdwallpapers.com/wp-content/uploads/2012/06/Lego-Logo-Wallpaper.jpg" class="setOTT-img" alt="Hot Wheels Collection">
+                    </div>
+                </div>
+    </div>
+
+    <button class="cart-btn" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount" style="display: none;">0</span>
+    </button>
+</header>
+
+<!-- Cart Sidebar -->
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+        <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <div class="empty-cart">
+            <i class="fas fa-shopping-basket"></i>
+            <p>Your cart is empty</p>
+            <small>Add some awesome cars!</small>
+        </div>
+    </div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">PKR 0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">
+            <i class="fas fa-credit-card"></i> Checkout
+        </button>
+    </div>
+</div>
+
+<!-- ===== HERO SECTION WITH BRAND FILTERS ===== -->
+<section class="hero" id="home">
+    <video autoplay muted loop playsinline class="hero-video">
+        <source src="VIDEO=BG.webm" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <h1 data-aos="zoom-in">RACE THE <span>FUTURE</span></h1>
+        <p data-aos="fade-up" data-aos-delay="200">Premium die-cast collectibles for speed enthusiasts</p>
+        <div class="hero-btns" data-aos="fade-up" data-aos-delay="400">
+            <a href="#products" class="hero-main-btn">Explore Collection</a>
+            <a href="#track" class="hero-alt-btn">Build Track</a>
+        </div>
+    </div>
+</section>
+
+<!-- BRAND FILTER BAR -->
+<div class="brand-filter-bar" data-aos="fade-up" data-aos-delay="600">
+    <div class="brand-buttons">
+        <button class="brand-btn active" onclick="filterByBrand('all', this)">
+            <i class="fas fa-th-large"></i> All 
+        </button>
+        
+        <button class="brand-btn" onclick="filterByBrand('hot-wheels', this)">
+            <i class="fas fa-fire"></i> Hot Wheels 
+        </button>
+        
+        <button class="brand-btn" onclick="filterByBrand('porsche', this)">
+            <i class="fas fa-car"></i> Porsche 
+        </button>
+        
+        <button class="brand-btn" onclick="filterByBrand('lamborghini', this)">
+            <i class="fas fa-horse-head"></i> Lamborghini
+        </button>
+    </div>
+</div>
+
+<div class="container" id="products">
+    
+    <!-- === HOT WHEELS (4 Cards) === -->
+    <div class="product-card" data-aos="fade-up" data-brand="hot-wheels" data-name="Plymouth Superbird">
+        <img src="CAR IMGS/CAR 1.png" class="p-img" alt="Plymouth Superbird">
+        <span class="brand-badge">Hot Wheels</span>
+        <h3>'70 Plymouth Superbird</h3>
+        <p>Muscle Mania NASCAR Legend with iconic high-mounted wing.</p>
+        <span class="price-tag">PKR 2,500</span>
+        <div class="card-actions">
+            <a href="card1.html" class="doc-link">Details</a>
+            <button class="add-to-cart-btn" onclick='addToCart("70 Plymouth Superbird", 2500, "CAR IMGS/CAR 1.png", this)'>
+                <i class="fas fa-cart-plus"></i> Buy Now
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-aos="fade-up" data-brand="hot-wheels" data-name="Bone Shaker">
+        <img src="CAR IMGS/CAR 2.png" class="p-img" alt="Bone Shaker">
+        <span class="brand-badge">Rod Squad</span>
+        <h3>Bone Shaker</h3>
+        <p>Iconic skull-themed hot rod with massive rear wheels.</p>
+        <span class="price-tag">PKR 2,200</span>
+        <div class="card-actions">
+            <a href="card2.html" class="doc-link">Details</a>
+            <button class="add-to-cart-btn" onclick='addToCart("Bone Shaker", 2200, "CAR IMGS/CAR 2.png", this)'>
+                <i class="fas fa-cart-plus"></i> Buy Now
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-aos="fade-up" data-brand="hot-wheels" data-name="Twin Mill">
+        <img src="CAR IMGS/CAR 6.png" class="p-img" alt="Twin Mill">
+        <span class="brand-badge">Original</span>
+        <h3>Twin Mill</h3>
+        <p>Dual Engine Original design with exposed engines.</p>
+        <span class="price-tag">PKR 2,400</span>
+        <div class="card-actions">
+            <a href="card6.html" class="doc-link">Details</a>
+            <button class="add-to-cart-btn" onclick='addToCart("Twin Mill", 2400, "CAR IMGS/CAR 6.png", this)'>
+                <i class="fas fa-cart-plus"></i> Buy Now
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-aos="fade-up" data-brand="hot-wheels" data-name="Camaro STH">
+        <img src="CAR IMGS/CAR 5.png" class="p-img" alt="67 Camaro STH">
+        <span class="brand-badge">Super Treasure</span>
+        <h3>'67 Camaro STH</h3>
+        <p>Super Treasure Hunt limited edition with rubber tires.</p>
+        <span class="price-tag">PKR 4,500</span>
+        <div class="card-actions">
+            <a href="card5.html" class="doc-link">Details</a>
+            <button class="add-to-cart-btn" onclick='addToCart("67 Camaro STH", 4500, "CAR IMGS/CAR 5.png", this)'>
+                <i class="fas fa-cart-plus"></i> Buy Now
+            </button>
+        </div>
+    </div>
+
+    <!-- === PORSCHE (4 Cards) === -->
+    <div class="product-card" data-aos="fade-up" data-brand="porsche" data-name="Porsche 911 GT3 RS">
+        <img src="CAR IMGS/CAR 3.png" class="p-img" alt="Porsche 911 GT3 RS">
+        <span class="brand-badge">Porsche</span>
+        <h3>Porsche 911 GT3 RS</h3>
+        <p>Shark Blue Track Monster with authentic racing livery.</p>
+        <span class="price-tag">PKR 3,200</span>
+        <div class="card-actions">
+            <a href="card3.html" class="doc-link">Details</a>
+            <button class="add-to-cart-btn" onclick='addToCart("Porsche 911 GT3 RS", 3200, "CAR IMGS/CAR 3.png", this)'>
+                <i class="fas fa-cart-plus"></i> Buy Now
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-aos="fade-up" data-brand="porsche" data-name="Porsche 918 Spyder">
+        <img src="CAR IMGS/CAR 4.png" class="p-img" alt="Porsche 918 Spyder">
+        <span class="brand-badge">Porsche</span>
+        <h3>Porsche 918 Spyder</h3>
+        <p>Hybrid hypercar with Weissach package details.</p>
+        <span class="price-tag">PKR 3,800</span>
+        <div class="card-actions">
+            <a href="card4.html" class="doc-link">Details</a>
+            <button class="add-to-cart-btn" onclick='addToCart("Porsche 918 Spyder", 3800, "CAR IMGS/CAR 4.png", this)'>
+                <i class="fas fa-cart-plus"></i> Buy Now
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-aos="fade-up" data-brand="porsche" data-name="Porsche Carrera GT">
+        <img src="/HOT WHEELS/CAR IMGS/CAR7.png" class="p-img" alt="Porsche Carrera GT">
+        <span class="brand-badge">Porsche</span>
+        <h3>Porsche Carrera GT</h3>
+        <p>V10 legend with signature red interior details.</p>
+        <span class="price-tag">PKR 4,200</span>
+        <div class="card-actions">
+            <a href="card7.html" class="doc-link">Details</a>
+            <button class="add-to-cart-btn" onclick='addToCart("Porsche Carrera GT", 4200, "CAR IMGS/CAR 7.png", this)'>
+                <i class="fas fa-cart-plus"></i> Buy Now
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-aos="fade-up" data-brand="porsche" data-name="Porsche Taycan">
+        <img src="CAR IMGS/CAR 8.png" class="p-img" alt="Porsche Taycan">
+        <span class="brand-badge">Porsche</span>
+        <h3>Porsche Taycan Turbo S</h3>
+        <p>All-electric sports car with Mission E concept details.</p>
+        <span class="price-tag">PKR 3,500</span>
+        <div class="card-actions">
+            <a href="card8.html" class="doc-link">Details</a>
+            <button class="add-to-cart-btn" onclick='addToCart("Porsche Taycan Turbo S", 3500, "CAR IMGS/CAR 8.png", this)'>
+                <i class="fas fa-cart-plus"></i> Buy Now
+            </button>
+        </div>
+    </div>
+
+    <!-- === LAMBORGHINI (4 Cards) === -->
+    <div class="product-card" data-aos="fade-up" data-brand="lamborghini" data-name="Lamborghini Revuelto">
+        <img src="CAR IMGS/CAR 9.png" class="p-img" alt="Lamborghini Revuelto">
+        <span class="brand-badge">Lamborghini</span>
+        <h3>Lamborghini Revuelto</h3>
+        <p>V12 Hybrid Flagship with scissor doors.</p>
+        <span class="price-tag">PKR 4,200</span>
+        <div class="card-actions">
+            <a href="card9.html" class="doc-link">Details</a>
+            <button class="add-to-cart-btn" onclick='addToCart("Lamborghini Revuelto", 4200, "CAR IMGS/CAR 9.png", this)'>
+                <i class="fas fa-cart-plus"></i> Buy Now
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-aos="fade-up" data-brand="lamborghini" data-name="Lamborghini Aventador">
+        <img src="CAR IMGS/CAR 10.png" class="p-img" alt="Lamborghini Aventador SVJ">
+        <span class="brand-badge">Lamborghini</span>
+        <h3>Lamborghini Aventador SVJ</h3>
+        <p>V12 Superveloce Jota with aggressive aero package.</p>
+        <span class="price-tag">PKR 4,500</span>
+        <div class="card-actions">
+            <a href="card10.html" class="doc-link">Details</a>
+            <button class="add-to-cart-btn" onclick='addToCart("Lamborghini Aventador SVJ", 4500, "CAR IMGS/CAR 10.png", this)'>
+                <i class="fas fa-cart-plus"></i> Buy Now
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-aos="fade-up" data-brand="lamborghini" data-name="Lamborghini Huracan">
+        <img src="CAR IMGS/CAR 11.png" class="p-img" alt="Lamborghini Huracan STO">
+        <span class="brand-badge">Lamborghini</span>
+        <h3>Lamborghini Huracán STO</h3>
+        <p>Street-legal race car with massive rear wing.</p>
+        <span class="price-tag">PKR 3,900</span>
+        <div class="card-actions">
+            <a href="card11.html" class="doc-link">Details</a>
+            <button class="add-to-cart-btn" onclick='addToCart("Lamborghini Huracán STO", 3900, "CAR IMGS/CAR 11.png", this)'>
+                <i class="fas fa-cart-plus"></i> Buy Now
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card" data-aos="fade-up" data-brand="lamborghini" data-name="Lamborghini Countach">
+        <img src="CAR IMGS/CAR 12.png" class="p-img" alt="Lamborghini Countach">
+        <span class="brand-badge">Lamborghini</span>
+        <h3>Lamborghini Countach LPI 800-4</h3>
+        <p>Modern icon reborn with hybrid V12 power.</p>
+        <span class="price-tag">PKR 5,000</span>
+        <div class="card-actions">
+            <a href="card12.html" class="doc-link">Details</a>
+            <button class="add-to-cart-btn" onclick='addToCart("Lamborghini Countach LPI 800-4", 5000, "CAR IMGS/CAR 12.png", this)'>
+                <i class="fas fa-cart-plus"></i> Buy Now
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<!-- AI Chat Button - SIRF EK BAAR -->
+<button class="ai-fab" id="aiFab" onclick="toggleAI()">
+    <i class="fas fa-robot"></i>
+</button>
+
+<!-- AI Chat Window -->
+<div id="aiWindow" class="ai-chat-window" style="display: none;">
+    <div class="ai-header">
+        <div class="ai-header-info">
+            <div class="ai-avatar">AI</div>
+            <div>
+                <span>Toy Expert</span><br>
+                <small>Online</small>
+            </div>
+        </div>
+        <button class="ai-close-btn" onclick="toggleAI()"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div id="aiBody" class="ai-body">
+        <!-- Messages yahan insert honge -->
+    </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                
+                <div class="footer-brand" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="footer-logo">
+                        <i class="fas fa-fire"></i>
+                        <span>HOT<span>WHEELS</span></span>
+                    </div>
+                    <p class="footer-tagline">Speed. Passion. Performance.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" data-aos="zoom-in" data-aos-delay="100"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" data-aos="zoom-in" data-aos-delay="200"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" data-aos="zoom-in" data-aos-delay="300"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link" data-aos="zoom-in" data-aos-delay="400"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <div class="link-column" data-aos="fade-up" data-aos-delay="200" data-aos-duration="800">
+                        <h4>Shop</h4>
+                        <ul>
+                            <li><a href="#">New Arrivals</a></li>
+                            <li><a href="#">Best Sellers</a></li>
+                            <li><a href="#">Track Sets</a></li>
+                            <li><a href="#">Limited Edition</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="link-column" data-aos="fade-up" data-aos-delay="400" data-aos-duration="800">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Shipping Info</a></li>
+                            <li><a href="#">Returns</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="link-column" data-aos="fade-up" data-aos-delay="600" data-aos-duration="800">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press</a></li>
+                            <li><a href="#">Affiliates</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-newsletter" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                    <h4>Join The Race</h4>
+                    <p>Subscribe for exclusive drops & offers</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-divider" data-aos="fade-in" data-aos-duration="1500"></div>
+
+            <div class="footer-bottom" data-aos="flip-up" data-aos-duration="1000" data-aos-offset="0">
+                <div class="footer-payment">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fas fa-university"></i>
+                </div>
+                
+                <div class="footer-copyright">
+                    <p>&copy; 2024 Hot Wheels Collection. All rights reserved.</p>
+                </div>
+                  
+
+                <div class="footer-footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+
+        <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" data-aos="fade-left" data-aos-offset="100">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+    </footer>
+    
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+    // ==========================================
+    // 1. CONFIGURATION & DATA
+    // ==========================================
+    
+    // Initialize Animation
+    AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true, offset: 100 });
+
+    // Central Data Source
+    const carData = [
+        // --- HOT WHEELS (4 items) ---
+        { name: "Plymouth Superbird", brand: "HOT-WHEELS", price: 2500, category: "muscle" },
+        { name: "Bone Shaker", brand: "HOT-WHEELS", price: 2200, category: "original" },
+        { name: "Twin Mill", brand: "HOT-WHEELS", price: 2400, category: "original" },
+        { name: "Camaro STH", brand: "HOT-WHEELS", price: 4500, category: "muscle" },
+
+        // --- PORSCHE (4 items) ---
+        { name: "Porsche 911 GT3 RS", brand: "PORSCHE", price: 3200, category: "supercar" },
+        { name: "Porsche 918 Spyder", brand: "PORSCHE", price: 3500, category: "supercar" },
+        { name: "Porsche Carrera GT", brand: "PORSCHE", price: 4000, category: "supercar" },
+        { name: "Porsche Taycan", brand: "PORSCHE", price: 3100, category: "ev" },
+
+        // --- LAMBORGHINI (4 items) ---
+        { name: "Lamborghini Revuelto", brand: "LAMBORGHINI", price: 4200, category: "supercar" },
+        { name: "Lamborghini Aventador", brand: "LAMBORGHINI", price: 4500, category: "supercar" },
+        { name: "Lamborghini Huracan", brand: "LAMBORGHINI", price: 3800, category: "supercar" },
+        { name: "Lamborghini Countach", brand: "LAMBORGHINI", price: 5000, category: "supercar" },
+
+        // --- NISSAN (4 items) ---
+        { name: "Nissan Skyline GT-R", brand: "NISSAN", price: 3800, category: "jdm" },
+        { name: "Nissan GT-R R35", brand: "NISSAN", price: 3500, category: "jdm" },
+        { name: "Nissan Silvia S15", brand: "NISSAN", price: 3000, category: "jdm" },
+        { name: "Nissan 370Z", brand: "NISSAN", price: 2800, category: "jdm" }
+    ];
+
+    // ==========================================
+    // 2. FILTER SYSTEM
+    // ==========================================
+
+    function filterByBrand(brand, btnElement) {
+        if (btnElement) {
+            document.querySelectorAll('.brand-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+        }
+
+        const cards = document.querySelectorAll('.product-card');
+        const searchBrand = brand.toLowerCase().trim();
+
+        cards.forEach(card => {
+            const cardBrand = card.getAttribute('data-brand').toLowerCase().trim();
+
+            if (searchBrand === 'all' || cardBrand === searchBrand) {
+                card.classList.remove('hidden');
+                card.style.display = 'flex';
+                card.classList.remove('aos-animate');
+                setTimeout(() => card.classList.add('aos-animate'), 50);
+            } else {
+                card.classList.add('hidden');
+                setTimeout(() => {
+                    if (card.classList.contains('hidden')) card.style.display = 'none';
+                }, 300);
+            }
+        });
+
+        const grid = document.getElementById('products');
+        if(grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function searchProducts() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+        const cards = document.querySelectorAll('.product-card');
+        
+        cards.forEach(card => {
+            const name = card.getAttribute('data-name').toLowerCase();
+            const brand = card.getAttribute('data-brand').toLowerCase();
+            
+            if (name.includes(searchTerm) || brand.includes(searchTerm)) {
+                card.classList.remove('hidden');
+                card.style.display = 'flex';
+            } else {
+                card.classList.add('hidden');
+                setTimeout(() => { if (card.classList.contains('hidden')) card.style.display = 'none'; }, 300);
+            }
+        });
+    }
+
+    // ==========================================
+    // 3. ADVANCED AI CHATBOT
+    // ==========================================
+
+    function toggleAI() {
+        const chatWindow = document.getElementById('aiWindow');
+        const aiFab = document.getElementById('aiFab');
+        
+        if (!chatWindow || !aiFab) {
+            console.error('AI elements not found!');
+            return;
+        }
+        
+        if (chatWindow.style.display === 'none' || chatWindow.style.display === '') {
+            chatWindow.style.display = 'flex';
+            aiFab.style.display = 'none';
+            
+            const chatBody = document.getElementById('aiBody');
+            if (chatBody && chatBody.children.length === 0) {
+                startChat();
+            }
+        } else {
+            chatWindow.style.display = 'none';
+            aiFab.style.display = 'flex';
+        }
+    }
+
+    function addMessage(text, type = 'ai') {
+        const chatBody = document.getElementById('aiBody');
+        if (!chatBody) return;
+        
+        const msgDiv = document.createElement('div');
+        msgDiv.className = type === 'user' ? 'ai-msg user-msg' : 'ai-msg';
+        msgDiv.innerHTML = text;
+        chatBody.appendChild(msgDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function addOptions(options) {
+        const chatBody = document.getElementById('aiBody');
+        if (!chatBody) return;
+        
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'ai-options';
+        
+        options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.textContent = opt.text;
+            btn.onclick = () => handleSelection(opt.text, opt.action, optionsDiv);
+            optionsDiv.appendChild(btn);
+        });
+        
+        chatBody.appendChild(optionsDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function startChat() {
+        const oldOptions = document.querySelector('.ai-options');
+        if (oldOptions) oldOptions.remove();
+        
+        setTimeout(() => {
+            addMessage("Vroom! 🏎️ Main Hot Wheels Expert hoon.");
+            addMessage("Aaj kya dhoond rahe hain aap?");
+            
+            addOptions([
+                { text: "🎁 Gift Finder", action: 'find_gift' },
+                { text: "💰 Check Budget", action: 'check_budget' },
+                { text: "🔥 Popular Brands", action: 'show_brands' },
+                { text: "🏎️ Car Types", action: 'show_types' }
+            ]);
+        }, 500);
+    }
+
+    function handleSelection(text, action, parentDiv) {
+        parentDiv.remove();
+        addMessage(text, 'user');
+        
+        setTimeout(() => {
+            switch(action) {
+                case 'find_gift':
+                    addMessage("Perfect! Gift kiske liye hai?");
+                    addOptions([
+                        { text: "Bachon ke liye (Kids)", action: 'gift_kids' },
+                        { text: "Collectors / Adults", action: 'gift_adults' }
+                    ]);
+                    break;
+                
+                case 'gift_kids':
+                    addMessage("Kids ko 'Stunt Cars' aur 'Original Designs' pasand aate hain jo track par tez chalein! 🎢");
+                    addOptions([
+                        { text: "Show Fun Hot Wheels", action: 'filter_hw' },
+                        { text: "Show All Cars", action: 'show_all' }
+                    ]);
+                    break;
+
+                case 'gift_adults':
+                    addMessage("Collectors ke liye 'Real Life' replicas aur 'JDM/Supercars' best hain. 🔥");
+                    addOptions([
+                        { text: "Show Porsche/Lambo", action: 'filter_exotics' },
+                        { text: "Show JDM (Nissan/Toyota)", action: 'filter_jdm' }
+                    ]);
+                    break;
+
+                case 'check_budget':
+                    addMessage("Apni Range batayein:");
+                    addOptions([
+                        { text: "Under 3,000 PKR", action: 'budget_low' },
+                        { text: "3,000 - 4,000 PKR", action: 'budget_mid' },
+                        { text: "Premium (4000+)", action: 'budget_high' }
+                    ]);
+                    break;
+
+                case 'budget_low':
+                    filterByPrice(0, 3000);
+                    addMessage("Yeh rahe best value cars! 👇");
+                    break;
+                case 'budget_mid':
+                    filterByPrice(3000, 4000);
+                    addMessage("Mid-range performance cars! 👇");
+                    break;
+                case 'budget_high':
+                    filterByPrice(4001, 10000);
+                    addMessage("Top tier Premium Collection! 💎");
+                    break;
+
+                case 'show_brands':
+                    addMessage("Favorite Manufacturer?");
+                    addOptions([
+                        { text: "Hot Wheels Originals", action: 'filter_hw' },
+                        { text: "Porsche", action: 'filter_porsche' },
+                        { text: "Lamborghini", action: 'filter_lambo' },
+                        { text: "Tesla / EVs", action: 'filter_tesla' }
+                    ]);
+                    break;
+
+                case 'show_types':
+                    addMessage("Kis qisam ki cars pasand hain aapko?");
+                    addOptions([
+                        { text: "Supercars", action: 'filter_exotics' },
+                        { text: "JDM (Imports)", action: 'filter_jdm' },
+                        { text: "Originals", action: 'filter_hw' }
+                    ]);
+                    break;
+
+                case 'filter_hw':
+                    filterByBrand('hot-wheels', document.querySelector("button[onclick*='hot-wheels']"));
+                    addMessage("Hot Wheels Originals loaded! 🔥");
+                    break;
+                case 'filter_porsche':
+                    filterByBrand('porsche', document.querySelector("button[onclick*='porsche']"));
+                    addMessage("German Engineering! 🏎️");
+                    break;
+                case 'filter_lambo':
+                    filterByBrand('lamborghini', document.querySelector("button[onclick*='lamborghini']"));
+                    addMessage("Italian Bulls loaded! 🐂");
+                    break;
+                case 'filter_tesla':
+                    filterByBrand('tesla', document.querySelector("button[onclick*='tesla']"));
+                    addMessage("Electric Power! ⚡");
+                    break;
+                case 'show_all':
+                    filterByBrand('all', document.querySelector("button[onclick*='all']"));
+                    addMessage("Full Garage Open! 🏁");
+                    break;
+
+                case 'filter_jdm':
+                    filterCustomCategory(['nissan', 'toyota']);
+                    addMessage("JDM Legends loaded! 🔰");
+                    break;
+                
+                case 'filter_exotics':
+                    filterCustomCategory(['porsche', 'lamborghini', 'lucid']);
+                    addMessage("Supercars loaded! 🚀");
+                    break;
+
+                case 'start_over':
+                    startChat();
+                    break;
+
+                default:
+                    addMessage("Mujhe samajh nahi aaya. Dobara try karein?");
+                    startChat();
+                    break;
+            }
+
+            if(['filter_hw','filter_porsche','filter_lambo','filter_tesla','filter_jdm','filter_exotics','budget_low','budget_mid','budget_high'].includes(action)) {
+                setTimeout(() => {
+                    addOptions([{ text: "Aur kuch dekhna hai?", action: 'start_over' }]);
+                }, 1500);
+            }
+
+        }, 600);
+    }
+
+    function filterByPrice(min, max) {
+        const cards = document.querySelectorAll('.product-card');
+        document.querySelectorAll('.brand-btn').forEach(btn => btn.classList.remove('active'));
+        
+        let found = false;
+        cards.forEach(card => {
+            const name = card.getAttribute('data-name').toLowerCase().trim();
+            const product = carData.find(c => c.name.toLowerCase().trim() === name);
+            
+            if (product && product.price >= min && product.price <= max) {
+                card.classList.remove('hidden');
+                card.style.display = 'flex';
+                card.classList.remove('aos-animate');
+                setTimeout(() => card.classList.add('aos-animate'), 50);
+                found = true;
+            } else {
+                card.classList.add('hidden');
+                setTimeout(() => { if (card.classList.contains('hidden')) card.style.display = 'none'; }, 300);
+            }
+        });
+        
+        if(found) {
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        } else {
+            addMessage("Oops! Is price range mein abhi stock nahi hai.");
+        }
+    }
+
+    function filterCustomCategory(brandsArray) {
+        const cards = document.querySelectorAll('.product-card');
+        document.querySelectorAll('.brand-btn').forEach(btn => btn.classList.remove('active'));
+        
+        cards.forEach(card => {
+            const cardBrand = card.getAttribute('data-brand').toLowerCase().trim();
+            if (brandsArray.includes(cardBrand)) {
+                card.classList.remove('hidden');
+                card.style.display = 'flex';
+                card.classList.remove('aos-animate');
+                setTimeout(() => card.classList.add('aos-animate'), 50);
+            } else {
+                card.classList.add('hidden');
+                setTimeout(() => { if (card.classList.contains('hidden')) card.style.display = 'none'; }, 300);
+            }
+        });
+        document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 4. CART SYSTEM - FIXED
+    // ==========================================
+    
+    let cart = [];
+
+    // Initialize cart from localStorage on page load
+    function initCart() {
+        try {
+            const savedCart = localStorage.getItem('toyoCart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+                if (!Array.isArray(cart)) cart = [];
+            }
+        } catch (e) {
+            console.error('Error loading cart:', e);
+            cart = [];
+        }
+        updateCartUI();
+    }
+
+    function saveCart() {
+        try {
+            localStorage.setItem('toyoCart', JSON.stringify(cart));
+        } catch (e) {
+            console.error('Error saving cart:', e);
+        }
+        updateCartUI();
+    }
+
+    function addToCart(name, price, image, btnElement) {
+        console.log('Adding to cart:', name, price, image);
+        
+        // Validation
+        if (!name || !price) {
+            console.error('Invalid cart item data');
+            showNotification('Error adding item!', true);
+            return;
+        }
+
+        const existingItem = cart.find(item => item.name === name);
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({ 
+                id: Date.now(), 
+                name: name, 
+                price: parseInt(price), 
+                image: image || 'https://via.placeholder.com/60', 
+                quantity: 1 
+            });
+        }
+        saveCart();
+        
+        // Button animation
+        if (btnElement) {
+            const originalHTML = btnElement.innerHTML;
+            btnElement.classList.add('added');
+            btnElement.innerHTML = '<i class="fas fa-check"></i> Added!';
+            setTimeout(() => {
+                btnElement.classList.remove('added');
+                btnElement.innerHTML = originalHTML;
+            }, 1500);
+        }
+        
+        showNotification(`${name} added to garage! 🏎️`);
+    }
+
+    function removeFromCart(id) {
+        cart = cart.filter(item => item.id !== Number(id));
+        saveCart();
+    }
+
+    function updateCartUI() {
+        const cartCount = document.getElementById('cartCount');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+
+        if (!cartCount || !cartItems || !cartTotal) {
+            console.error('Cart UI elements not found');
+            return;
+        }
+
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+        cartCount.textContent = totalItems;
+        cartCount.style.display = totalItems > 0 ? 'flex' : 'none';
+
+        if (cart.length === 0) {
+            cartItems.innerHTML = `
+                <div class="empty-cart">
+                    <i class="fas fa-flag-checkered"></i>
+                    <p>Pit stop empty!</p>
+                    <small>Start your engines & shop!</small>
+                </div>`;
+        } else {
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item" data-id="${item.id}">
+                    <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/60'">
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">PKR ${item.price.toLocaleString()} x ${item.quantity}</div>
+                    </div>
+                    <button class="remove-item" onclick="removeFromCart(${item.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+        
+        cartTotal.textContent = `PKR ${totalPrice.toLocaleString()}`;
+    }
+
+    // ==========================================
+    // 5. UI HELPERS
+    // ==========================================
+    
+    function toggleCart() {
+        const cartSidebar = document.getElementById('cartSidebar');
+        const overlay = document.querySelector('.overlay');
+        
+        if (!cartSidebar) {
+            console.error("Cart sidebar not found!");
+            return;
+        }
+        
+        cartSidebar.classList.toggle('active');
+        
+        if (overlay) {
+            overlay.classList.toggle('active');
+        }
+    }
+    
+    function closeAllDrawers() {
+        const cartSidebar = document.getElementById('cartSidebar');
+        const ottDropdown = document.getElementById('ottDropdown');
+        const overlay = document.querySelector('.overlay');
+        
+        if (cartSidebar) cartSidebar.classList.remove('active');
+        if (ottDropdown) ottDropdown.classList.remove('active');
+        if (overlay) overlay.classList.remove('active');
+    }
+
+    function toggleOTT() {
+        const ottDropdown = document.getElementById('ottDropdown');
+        const overlay = document.querySelector('.overlay');
+        
+        if (ottDropdown) {
+            ottDropdown.classList.toggle('active');
+            if (overlay) overlay.classList.toggle('active');
+        }
+    }
+
+    function showNotification(message, isError = false) {
+        // Remove existing notifications
+        const existingNotif = document.querySelector('.notification');
+        if (existingNotif) existingNotif.remove();
+        
+        const notif = document.createElement('div');
+        notif.className = isError ? 'notification error' : 'notification';
+        notif.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i> ${message}`;
+        document.body.appendChild(notif);
+        
+        setTimeout(() => {
+            notif.style.opacity = '0';
+            setTimeout(() => notif.remove(), 300);
+        }, 3000);
+    }
+    
+    function checkout() {
+        if(cart.length === 0) {
+            alert("Cart is empty! Add some cars first.");
+            return;
+        }
+        
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const confirmCheckout = confirm(`Total: PKR ${total.toLocaleString()}\nProceed to checkout?`);
+        
+        if (confirmCheckout) {
+            alert("Thank you! 🏁 Your order has been placed!");
+            cart = [];
+            saveCart();
+            toggleCart();
+        }
+    }
+
+    // ==========================================
+    // 6. INITIALIZATION
+    // ==========================================
+    
+    // Initialize everything when DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+        initCart();
+        console.log('Hot Wheels site initialized. Cart items:', cart.length);
+    });
+</script>
+</body>
+</html>

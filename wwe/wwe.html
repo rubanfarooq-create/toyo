@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WWE Superstars | Toyo Toys - Pakistan's #1 Wrestling Figures Store</title>
+    <meta name="description" content="Buy authentic WWE action figures in Pakistan. Roman Reigns, John Cena, The Rock, Becky Lynch & more. Mattel Elite Collection with free delivery.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script> 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+ <style>
+    /* ============================================
+       WWE PAGE - LEGO THEME STYLES
+       ============================================ */
+    
+    :root {
+        --lego-yellow: #e00000;
+        --lego-red: #e6454d;
+        --lego-blue: #0055BF;
+        --lego-green: #00FF9D;
+        --lego-black: #05131D;
+        --lego-grey: #2C2C2C;
+        --bg-body: #0a0e1a;
+        --text-main: #ffffff;
+        --text-muted: #a0aec0;
+        --primary-red: #E3000B;
+        --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #0a0e1a 0%, #1a1f2e 100%);
+        color: var(--text-main);
+        min-height: 100vh;
+        overflow-x: hidden;
+        line-height: 1.6;
+    }
+
+    /* ============================================
+       HEADER & NAVIGATION (LEGO STYLE)
+       ============================================ */
+    header {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 40px;
+        background: rgba(5, 5, 5, 0.95);
+        backdrop-filter: blur(15px);
+        border-bottom: 3px solid var(--lego-yellow);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+        z-index: 1000;
+    }
+
+    .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .logo-text {
+        font-size: 2rem;
+        font-weight: 900;
+        color: var(--text-main);
+        text-transform: uppercase;
+    }
+
+    .logo-text span {
+        color: var(--lego-yellow);
+        text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+    }
+
+    nav a {
+        color: var(--text-main);
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        position: relative;
+        padding: 10px 0;
+        transition: all 0.3s ease;
+    }
+
+    nav a::after {
+        content: '';
+        position: absolute;
+        width: 0%;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background: var(--lego-yellow);
+        box-shadow: 0 0 10px var(--lego-yellow);
+        transition: width 0.3s ease;
+    }
+
+    nav a:hover::after { width: 100%; }
+    nav a:hover {
+        color: var(--lego-yellow);
+        text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    /* Search */
+    .search-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .search-input {
+        background: rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,215,0,0.3);
+        border-radius: 25px;
+        padding: 8px 40px 8px 15px;
+        color: white;
+        width: 200px;
+        transition: all 0.3s ease;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .search-input:focus {
+        outline: none;
+        border-color: var(--lego-yellow);
+        width: 250px;
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+    }
+
+    .search-btn {
+        position: absolute;
+        right: 12px;
+        background: none;
+        border: none;
+        color: var(--lego-yellow);
+        cursor: pointer;
+        font-size: 1rem;
+    }
+
+    /* Cart Icon */
+    .cart-icon {
+        position: relative;
+        cursor: pointer;
+        font-size: 1.3rem;
+        color: var(--text-main);
+        transition: all 0.3s ease;
+    }
+
+    .cart-icon:hover {
+        color: var(--lego-yellow);
+        transform: scale(1.1);
+    }
+
+    .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: var(--lego-red);
+        color: white;
+        font-size: 0.7rem;
+        font-weight: 700;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    /* ============================================
+       HERO SECTION WITH VIDEO (LEGO STYLE)
+       ============================================ */
+    .hero {
+        position: relative;
+        height: 100vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .hero-video {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        min-width: 100%;
+        min-height: 100%;
+        width: auto;
+        height: auto;
+        transform: translate(-50%, -50%);
+        object-fit: cover;
+        z-index: 1;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+            135deg, 
+            rgba(5, 19, 29, 0.9) 0%, 
+            rgba(227, 0, 11, 0.3) 50%,
+            rgba(0, 85, 191, 0.3) 100%
+        );
+        z-index: 2;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        max-width: 900px;
+        padding: 0 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 5rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        line-height: 1.1;
+    }
+
+    .hero-content h1 span {
+        color: var(--lego-yellow);
+        display: block;
+        font-size: 6rem;
+        
+        animation: glow 2s ease-in-out infinite alternate;
+    }
+
+  
+
+    .hero-content p {
+        font-size: 1.3rem;
+        color: #e0e0e0;
+        margin-bottom: 40px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: 300;
+    }
+
+    .hero-btns {
+        display: flex;
+        gap: 25px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero-main-btn, .hero-alt-btn {
+        padding: 18px 45px;
+        font-weight: 900;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        border: none;
+        cursor: pointer;
+        font-family: 'Poppins', sans-serif;
+        font-size: 1rem;
+        position: relative;
+        overflow: hidden;
+        clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+    }
+
+    .hero-main-btn {
+        background: linear-gradient(135deg, var(--lego-yellow), #FFA500);
+        color: var(--lego-black);
+        box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+    }
+
+    .hero-main-btn:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 20px 40px rgba(255, 215, 0, 0.6);
+        background: linear-gradient(135deg, #FFA500, var(--lego-yellow));
+    }
+
+    .hero-alt-btn {
+        background: transparent;
+        border: 3px solid var(--lego-yellow);
+        color: var(--lego-yellow);
+    }
+
+    .hero-alt-btn:hover {
+        background: var(--lego-yellow);
+        color: var(--lego-black);
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 20px 40px rgba(255, 215, 0, 0.4);
+    }
+
+    /* OTT Dropdown */
+    .ott-dropdown {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .ott-trigger {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--text-main);
+        cursor: pointer;
+        padding: 10px 20px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        transition: var(--transition);
+        user-select: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .ott-trigger:hover {
+        color: var(--lego-yellow);
+        border-color: var(--lego-yellow);
+    }
+
+    .ott-dropdown.active .ott-trigger {
+        color: var(--lego-yellow);
+        border-color: var(--lego-yellow);
+        background: rgba(255, 215, 0, 0.1);
+    }
+
+    .ottBOX {
+        position: absolute;
+        top: 75px;
+        right: 0;
+        width: 550px;
+        background: rgba(5, 5, 5, 0.95);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--lego-yellow);
+        border-radius: 15px;
+        padding: 20px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        z-index: 1100;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px) scale(0.95);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+        pointer-events: none;
+    }
+
+    .ott-dropdown.active .ottBOX {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+    }
+
+    .setOTT {
+        background: #111;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        height: 120px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .setOTT:hover {
+        border-color: var(--lego-yellow);
+        transform: translateY(-5px);
+    }
+
+    .setOTT-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.5s;
+    }
+
+    .setOTT:hover .setOTT-img { 
+        transform: scale(1.1); 
+        opacity: 1;
+        filter: brightness(1.4) contrast(1.1);
+    }
+
+    /* ============================================
+       FILTER BAR (LEGO STYLE)
+       ============================================ */
+    .filter-bar {
+        background: rgba(5, 19, 29, 0.95);
+        padding: 25px 5%;
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+        border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+        position: sticky;
+        top: 80px;
+        z-index: 100;
+        backdrop-filter: blur(10px);
+    }
+
+    .filter-btn {
+        background: transparent;
+        border: 2px solid rgba(255,215,0,0.3);
+        color: white;
+        padding: 10px 25px;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+        background: var(--lego-yellow);
+        border-color: var(--lego-yellow);
+        color: var(--lego-black);
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        transform: translateY(-2px);
+    }
+
+    /* ============================================
+       PAGE TITLE
+       ============================================ */
+    .page-header {
+        text-align: center;
+        padding: 60px 20px 40px;
+        background: linear-gradient(180deg, rgba(255,215,0,0.05) 0%, transparent 100%);
+    }
+
+    .page-header h1 {
+        font-size: 3rem;
+        color: var(--lego-yellow);
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        margin-bottom: 15px;
+        text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+    }
+
+    .page-header p {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* ============================================
+       PRODUCT CONTAINER & CARDS (LEGO STYLE)
+       ============================================ */
+    .container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 35px;
+        max-width: 1400px;
+        margin: 60px auto;
+        padding: 0 20px;
+    }
+
+    .product-card {
+        background: #0a0a0a;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+        transition: all 0.4s ease;
+        display: flex;
+        flex-direction: column;
+        border: 2px solid var(--lego-red);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .product-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(97, 202, 247, 0.176), transparent);
+        transition: left 0.7s;
+    }
+    
+    .product-card:hover::before { left: 100%; }
+    
+    .product-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(255, 215, 0, 0.3);
+        border-color: rgb(237, 56, 183);
+    }
+    
+    .product-card.hidden { 
+        opacity: 0; 
+        transform: scale(0.8); 
+        pointer-events: none;
+    }
+
+    .p-img {
+        width: 100%;
+        height: 200px;
+        object-fit: contain;
+        background: transparent;
+        border-radius: 10px;
+        padding: 10px;
+        margin-bottom: 15px;
+        transition: transform 0.3s ease;
+    }
+    
+    .product-card:hover .p-img { transform: scale(1.1); }
+
+    .brand-badge {
+        background: #E3000B;
+        color: #ffffff;
+        padding: 4px 12px;
+        font-size: 0.7rem;
+        font-weight: bold;
+        border-radius: 20px;
+        width: fit-content;
+        box-shadow: 0 0 10px rgba(227, 0, 11, 0.5);
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: 1px solid #f40a0a;
+    }
+    
+    .product-card h3 { 
+        color: #ff0404; 
+        font-size: 1.1rem; 
+        margin: 10px 0;
+        font-weight: 600;
+    }
+    
+    .product-card p { 
+        color: #cccccc; 
+        font-size: 0.9rem; 
+        margin-bottom: 15px; 
+        line-height: 1.4;
+        flex: 1;
+    }
+    
+    .price-tag {
+        color: #ff0f0f;
+        font-size: 1.4rem;
+        font-weight: bold;
+        margin-bottom: 15px;
+        display: block;
+        text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+    }
+
+    /* --- FIXED BUTTONS CONTAINER --- */
+    .card-actions {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        margin-top: auto;
+        width: 100%;
+    }
+
+    .doc-link {
+        flex: 1;
+        text-align: center;
+        background: transparent;
+        color: #ee1818;
+        text-decoration: none;
+        padding: 12px 5px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        transition: all 0.3s ease;
+        border: 2px solid #fb1212;
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .doc-link:hover {
+        background: #FFD700;
+        color: #000;
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+        transform: translateY(-2px);
+    }
+
+    .add-to-cart-btn {
+        flex: 1;
+        background: #E3000B;
+        color: #ffffff;
+        text-decoration: none;
+        padding: 12px 5px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        border: 2px solid #f00808;
+        cursor: pointer;
+        transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .add-to-cart-btn:hover {
+        transform: translateY(-2px);
+        background: #ff1a1a;
+        box-shadow: 0 10px 25px rgba(227, 0, 11, 0.5);
+    }
+
+    .add-to-cart-btn.added {
+        background: #FFD700;
+        color: #000;
+        border: 2px solid #FFD700;
+    }
+
+    /* ============================================
+       CART SIDEBAR (LEGO STYLE)
+       ============================================ */
+    .cart-sidebar {
+        position: fixed;
+        top: 0;
+        right: -450px;
+        width: 450px;
+        height: 100vh;
+        background: rgba(5, 19, 29, 0.98);
+        backdrop-filter: blur(20px);
+        border-left: 3px solid var(--lego-yellow);
+        z-index: 3000;
+        transition: right 0.4s ease;
+        display: flex;
+        flex-direction: column;
+        box-shadow: -10px 0 50px rgba(0,0,0,0.8);
+    }
+
+    .cart-sidebar.open {
+        right: 0;
+    }
+
+    .cart-header {
+        padding: 25px;
+        border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(135deg, rgba(255,215,0,0.1), transparent);
+    }
+
+    .cart-header h2 {
+        color: var(--lego-yellow);
+        font-size: 1.5rem;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .close-cart {
+        background: none;
+        border: none;
+        color: var(--lego-yellow);
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: 0.3s;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+    }
+
+    .close-cart:hover {
+        background: rgba(255, 215, 0, 0.1);
+        transform: rotate(90deg);
+    }
+
+    .cart-items {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+    }
+
+    .cart-item {
+        background: rgba(255,255,255,0.05);
+        border-radius: 15px;
+        padding: 15px;
+        margin-bottom: 15px;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        border: 1px solid rgba(255,215,0,0.1);
+        transition: 0.3s;
+    }
+
+    .cart-item:hover {
+        border-color: var(--lego-yellow);
+        transform: translateX(5px);
+        background: rgba(255,215,0,0.05);
+    }
+
+    .cart-item-img {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.1);
+        padding: 5px;
+    }
+
+    .cart-item-details {
+        flex: 1;
+    }
+
+    .cart-item-name {
+        font-weight: 700;
+        margin-bottom: 5px;
+        font-size: 0.95rem;
+        color: white;
+    }
+
+    .cart-item-price {
+        color: var(--lego-yellow);
+        font-weight: 800;
+        font-size: 1.1rem;
+    }
+
+    .quantity-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+    }
+
+    .quantity-btn {
+        background: rgba(255,215,0,0.2);
+        border: none;
+        color: var(--lego-yellow);
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+    }
+
+    .quantity-btn:hover {
+        background: var(--lego-yellow);
+        color: var(--lego-black);
+    }
+
+    .remove-item {
+        background: rgba(227, 0, 11, 0.2);
+        border: none;
+        color: var(--lego-red);
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .remove-item:hover {
+        background: var(--lego-red);
+        color: white;
+        transform: scale(1.1);
+    }
+
+    .cart-footer {
+        padding: 25px;
+        border-top: 2px solid rgba(255, 215, 0, 0.2);
+        background: linear-gradient(180deg, transparent, rgba(255,215,0,0.05));
+    }
+
+    .cart-total {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.4rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        color: var(--lego-yellow);
+    }
+
+    .checkout-btn {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(135deg, var(--lego-yellow), #FFA500);
+        color: var(--lego-black);
+        border: none;
+        border-radius: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-family: 'Poppins', sans-serif;
+        font-size: 1rem;
+        box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+    }
+
+    .checkout-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+    }
+
+    .empty-cart {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--text-muted);
+    }
+
+    .empty-cart i {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        color: var(--lego-yellow);
+        opacity: 0.3;
+    }
+
+    /* ============================================
+       AI CHATBOT (LEGO STYLE)
+       ============================================ */
+    .toyo-ai-bot {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 2000;
+    }
+
+    .ai-trigger-btn {
+        background: linear-gradient(135deg, var(--lego-yellow), #FFA500);
+        color: var(--lego-black);
+        border: none;
+        padding: 15px 30px;
+        border-radius: 50px;
+        font-weight: 800;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        font-family: 'Poppins', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.9rem;
+    }
+
+    .ai-trigger-btn:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 15px 35px rgba(255, 215, 0, 0.6);
+    }
+
+    .ai-chat-window {
+        position: fixed;
+        bottom: 100px;
+        right: 30px;
+        width: 380px;
+        height: 500px;
+        background: rgba(5, 19, 29, 0.98);
+        backdrop-filter: blur(20px);
+        border: 2px solid var(--lego-yellow);
+        border-radius: 20px;
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        z-index: 1999;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    }
+
+    .ai-header {
+        background: linear-gradient(135deg, rgba(255,215,0,0.2), transparent);
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+    }
+
+    .ai-avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--lego-yellow), #FFA500);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--lego-black);
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    }
+
+    .ai-header span {
+        color: white;
+        font-weight: 700;
+        margin-left: 12px;
+        font-size: 1.1rem;
+    }
+
+    .ai-header button {
+        background: transparent;
+        border: none;
+        color: var(--lego-yellow);
+        font-size: 1.8rem;
+        cursor: pointer;
+        transition: 0.3s;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+    }
+
+    .ai-header button:hover {
+        background: rgba(255, 215, 0, 0.1);
+        transform: rotate(90deg);
+    }
+
+    .ai-body {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .ai-msg {
+        background: rgba(255,255,255,0.05);
+        color: #e0e0e0;
+        padding: 12px 16px;
+        border-radius: 15px;
+        border-bottom-left-radius: 4px;
+        font-size: 0.95rem;
+        max-width: 85%;
+        border-left: 3px solid var(--lego-yellow);
+        animation: fadeIn 0.3s ease;
+        line-height: 1.5;
+    }
+
+    .user-msg {
+        background: linear-gradient(135deg, var(--lego-yellow), #FFA500);
+        color: var(--lego-black);
+        align-self: flex-end;
+        border-bottom-left-radius: 15px;
+        border-bottom-right-radius: 4px;
+        border-left: none;
+        font-weight: 600;
+    }
+
+    .ai-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 5px;
+    }
+
+    .ai-options button {
+        background: transparent;
+        border: 2px solid rgba(255,215,0,0.3);
+        color: var(--lego-yellow);
+        padding: 8px 16px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        transition: 0.3s;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+    }
+
+    .ai-options button:hover {
+        background: var(--lego-yellow);
+        color: var(--lego-black);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+    }
+
+    /* ============================================
+       THANK YOU OVERLAY
+       ============================================ */
+    .thank-you-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 4000;
+        animation: popUp 0.4s ease;
+    }
+
+    .thank-you-container {
+        background: linear-gradient(135deg, #1a1f2e, #252d3d);
+        border: 3px solid var(--lego-yellow);
+        border-radius: 25px;
+        padding: 50px;
+        text-align: center;
+        max-width: 450px;
+        position: relative;
+        box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+        animation: slideUp 0.5s ease;
+    }
+
+    .thank-you-icon {
+        font-size: 70px;
+        margin-bottom: 20px;
+        animation: bounce 0.6s ease;
+    }
+
+    .thank-you-container h2 {
+        color: var(--lego-yellow);
+        font-size: 2rem;
+        margin: 15px 0;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .product-details {
+        background: rgba(255, 215, 0, 0.1);
+        border-left: 4px solid var(--lego-yellow);
+        padding: 20px;
+        border-radius: 12px;
+        margin: 25px 0;
+        color: #e0e0e0;
+        font-size: 1rem;
+    }
+
+    .thank-you-message {
+        color: var(--text-muted);
+        margin: 15px 0;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .continue-btn {
+        background: linear-gradient(135deg, var(--lego-yellow), #FFA500);
+        color: var(--lego-black);
+        border: none;
+        padding: 15px 35px;
+        border-radius: 10px;
+        font-weight: 800;
+        cursor: pointer;
+        font-size: 1rem;
+        margin-top: 20px;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: 'Poppins', sans-serif;
+        margin-right: 10px;
+    }
+
+    .continue-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+    }
+
+    .continue-btn.secondary {
+        background: transparent;
+        border: 2px solid var(--lego-yellow);
+        color: var(--lego-yellow);
+    }
+
+    .continue-btn.secondary:hover {
+        background: var(--lego-yellow);
+        color: var(--lego-black);
+    }
+
+    .close-thank-you {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: transparent;
+        border: none;
+        color: var(--lego-yellow);
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: 0.3s;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+    }
+
+    .close-thank-you:hover {
+        background: rgba(255, 215, 0, 0.1);
+        transform: scale(1.1);
+    }
+
+    /* ============================================
+       FOOTER (LEGO STYLE)
+       ============================================ */
+    .main-footer {
+        background: linear-gradient(180deg, #0a0a0a 0%, #050505 100%);
+        border-top: 2px solid var(--lego-yellow);
+        padding: 60px 0 30px;
+        margin-top: 80px;
+        position: relative;
+        box-shadow: 0 -10px 40px rgba(255, 215, 0, 0.1);
+    }
+
+    .footer-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* Footer Top */
+    .footer-top {
+        display: grid;
+        grid-template-columns: 1.5fr 2fr 1fr;
+        gap: 50px;
+        margin-bottom: 40px;
+    }
+
+    /* Brand Section */
+    .footer-brand {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .footer-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: white;
+    }
+
+    .footer-logo i {
+        font-size: 2rem;
+        color: var(--lego-yellow);
+        text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    }
+
+    .footer-logo span span {
+        color: var(--lego-yellow);
+    }
+
+    .footer-tagline {
+        color: #888;
+        font-size: 0.95rem;
+        font-style: italic;
+        letter-spacing: 1px;
+    }
+
+    .footer-social {
+        display: flex;
+        gap: 12px;
+    }
+
+    .social-link {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid #333;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #888;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+    }
+
+    .social-link:hover {
+        background: var(--lego-yellow);
+        border-color: var(--lego-yellow);
+        color: black;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+    }
+
+    /* Links Section */
+    .footer-links {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+
+    .link-column h4 {
+        color: var(--lego-yellow);
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        padding-bottom: 10px;
+    }
+
+    .link-column h4::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 40px;
+        height: 2px;
+        background: var(--lego-yellow);
+        box-shadow: 0 0 10px var(--lego-yellow);
+    }
+
+    .link-column ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .link-column a {
+        color: #888;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .link-column a::before {
+        content: '›';
+        color: var(--lego-yellow);
+        font-size: 1.2rem;
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: all 0.3s ease;
+    }
+
+    .link-column a:hover {
+        color: var(--lego-yellow);
+        padding-left: 5px;
+    }
+
+    .link-column a:hover::before {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* Newsletter */
+    .footer-newsletter {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid #222;
+        border-radius: 15px;
+        padding: 25px;
+    }
+
+    .footer-newsletter h4 {
+        color: white;
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+    }
+
+    .footer-newsletter p {
+        color: #666;
+        font-size: 0.85rem;
+        margin-bottom: 15px;
+    }
+
+    .newsletter-form {
+        display: flex;
+        gap: 10px;
+    }
+
+    .newsletter-form input {
+        flex: 1;
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid #333;
+        border-radius: 8px;
+        padding: 12px 15px;
+        color: white;
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+
+    .newsletter-form input:focus {
+        outline: none;
+        border-color: var(--lego-yellow);
+        box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+    }
+
+    .newsletter-form button {
+        background: linear-gradient(135deg, var(--lego-yellow), #FFA500);
+        border: none;
+        border-radius: 8px;
+        width: 45px;
+        color: black;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+    }
+
+    .newsletter-form button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+    }
+
+    /* Divider */
+    .footer-divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #333, transparent);
+        margin: 30px 0;
+    }
+
+    /* Footer Bottom */
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .footer-payment {
+        display: flex;
+        gap: 15px;
+        font-size: 2rem;
+        color: #444;
+    }
+
+    .footer-payment i {
+        transition: all 0.3s ease;
+    }
+
+    .footer-payment i:hover {
+        color: var(--lego-yellow);
+        transform: scale(1.1);
+    }
+
+    .footer-copyright {
+        color: #666;
+        font-size: 0.85rem;
+    }
+
+    .footer-legal {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        color: #444;
+        font-size: 0.85rem;
+    }
+
+    .footer-legal a {
+        color: #888;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .footer-legal a:hover {
+        color: var(--lego-yellow);
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+        position: absolute;
+        top: -25px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--lego-yellow), #FFA500);
+        border: 3px solid #0a0a0a;
+        color: black;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+    }
+
+    .back-to-top:hover {
+        transform: translateX(-50%) translateY(-5px);
+        box-shadow: 0 10px 30px rgba(255, 215, 0, 0.6);
+    }
+
+    /* ============================================
+       ANIMATIONS
+       ============================================ */
+    @keyframes popUp {
+        from { opacity: 0; transform: scale(0.9) translateY(20px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes slideUp {
+        from { transform: translateY(30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 1200px) {
+        .container { grid-template-columns: repeat(3, 1fr); }
+        .hero-content h1 { font-size: 4rem; }
+        .hero-content h1 span { font-size: 5rem; }
+    }
+
+    @media (max-width: 900px) {
+        .container { grid-template-columns: repeat(2, 1fr); }
+        .hero-content h1 { font-size: 3rem; }
+        .hero-content h1 span { font-size: 4rem; }
+        .cart-sidebar { width: 100%; right: -100%; }
+        .ai-chat-window { width: 90%; right: 5%; left: 5%; }
+        .footer-top { grid-template-columns: 1fr; }
+        .footer-links { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+        .footer-top {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+        .footer-links {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+        .link-column h4::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .footer-bottom {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .container { grid-template-columns: 1fr; }
+        .hero-content h1 { font-size: 2.5rem; }
+        .hero-content h1 span { font-size: 3rem; }
+        .hero-btns { flex-direction: column; align-items: center; }
+        header { height: auto; padding: 15px 20px; flex-direction: column; gap: 15px; }
+        nav ul { gap: 15px; flex-wrap: wrap; justify-content: center; }
+        .filter-bar { top: auto; position: relative; }
+        .page-header h1 { font-size: 2rem; }
+        .card-actions { flex-direction: column; }
+    }
+</style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-text">TOYO <span>TOYS</span></div>
+        </div>
+        <nav>
+            <ul id="main-nav-list">
+                <li><a href="/index.html">Home</a></li>
+                <li><a href="/wwe/wwe.html">WWE</a></li>
+                <li><a href="/marvels/index.html">Marvel</a></li>
+                <li><a href="/lego/lego.htm">LEGO</a></li>
+                <li><a href="/HOT WHEELS/index.html">Hot Wheels</a></li>
+                <li><a href="/contact2.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <div class="ott-dropdown" id="ottDropdown">
+                <button class="ott-trigger" onclick="toggleOTT()">
+                    Collections <i class="fas fa-caret-down"></i>
+                </button>
+                <div class="ottBOX">
+                    <div class="setOTT" onclick="window.location.href='/marvels/index.html'">
+                        <img src="https://images.alphacoders.com/695/695898.jpg" class="setOTT-img" alt="Marvel Collection">
+                    </div>
+                    <div class="setOTT" onclick="window.location.href='/wwe/wwe.html'">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmh6QvQgh-MFjv2QG8iuAXdCYfDvMqPPq2xg&s" class="setOTT-img" alt="WWE Collection">
+                    </div>
+                    <div class="setOTT" onclick="window.location.href='/lego/lego.htm'">
+                        <img src="https://advertising.walmart.com/thunder/assets/media-service/wcnp-prod/images/c8b688e8-8c3c-494a-ad17-ef1d2d5a9fb0/36f3a755-58cd-4872-af75-175cf04b3871.jpeg" class="setOTT-img" alt="LEGO Collection">
+                    </div>
+                    <div class="setOTT" onclick="window.location.href='/hot-wheels/index.html'">
+                        <img src="https://www.highreshdwallpapers.com/wp-content/uploads/2012/06/Lego-Logo-Wallpaper.jpg" class="setOTT-img" alt="Hot Wheels Collection">
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search WWE figures...">
+                <button class="search-btn" onclick="performSearch()"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="wwe bg.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 data-aos="zoom-in">UNLEASH THE <span>CHAMPION</span></h1>
+            <p data-aos="fade-up" data-aos-delay="200">Experience the power of the WWE Universe with our premium collectibles</p>
+            <div class="hero-btns" data-aos="fade-up" data-aos-delay="400">
+                <a href="#products" class="hero-main-btn">EXPLORE FIGURES</a>
+                <a href="../contact2.html" class="hero-alt-btn">GET IN TOUCH</a>
+            </div>
+        </div>
+    </section>
+
+   <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All Superstars</button>
+    <button class="filter-btn" onclick="filterProducts('ELITE', this)">Elite Series</button>
+    <button class="filter-btn" onclick="filterProducts('BASIC', this)">Basic Series</button>
+    <button class="filter-btn" onclick="filterProducts('ULTIMATE', this)">Ultimate Edition</button>
+</div>
+
+    <section class="container" id="productContainer">
+        <!-- Products will be rendered here by JavaScript -->
+    </section>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+            <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-cube"></i>
+                <p>Your cart is empty</p>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Add some WWE figures!</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">PKR 0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <div class="toyo-ai-bot" id="toyoAI">
+        <div class="ai-chat-window" id="aiWindow">
+            <div class="ai-header">
+                <div style="display: flex; align-items: center;">
+                    <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+                    <span>TOYO AI Assistant</span>
+                </div>
+                <button onclick="toggleAI()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="ai-body" id="aiBody">
+                <p class="ai-msg">Hi! Main TOYO AI hoon. Aapke liye perfect WWE figure dhoondne mein help karun?</p>
+                <div class="ai-options">
+                    <button onclick="startChat()">Zaroor, Help karo!</button>
+                </div>
+            </div>
+        </div>
+        <button class="ai-trigger-btn" onclick="toggleAI()">
+            <i class="fas fa-robot"></i> <span>Ask TOYO AI</span>
+        </button>
+    </div>
+
+    <footer class="main-footer" id="contact">
+        <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+        
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i class="fas fa-cube"></i>
+                        <span>TOYO <span>TOYS</span></span>
+                    </div>
+                    <p class="footer-tagline">Your trusted destination for premium WWE figures and collectibles. Official retailer with warranty.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <div class="link-column">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="wwe/wwe.html">WWE</a></li>
+                            <li><a href="marvels/index.html">Marvel</a></li>
+                            <li><a href="lego/lego.htm">LEGO</a></li>
+                            <li><a href="HOT WHEELS/index.html">Hot Wheels</a></li>
+                            <li><a href="contact2.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-column">
+                        <h4>Categories</h4>
+                        <ul>
+                            <li><a href="#" onclick="filterProducts('ELITE')">Elite Series</a></li>
+                            <li><a href="#" onclick="filterProducts('BASIC')">Basic Series</a></li>
+                            <li><a href="#" onclick="filterProducts('ULTIMATE')">Ultimate Edition</a></li>
+                            <li><a href="#" onclick="filterProducts('CHAMPIONSHIP')">Championship Belts</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-column">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Shipping</a></li>
+                            <li><a href="#">Returns</a></li>
+                            <li><a href="#">Track Order</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-newsletter">
+                    <h4>Join Our Newsletter</h4>
+                    <p>Get latest updates on new WWE figures and exclusive offers.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <div class="footer-bottom">
+                <div class="footer-payment">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-apple-pay"></i>
+                </div>
+                <div class="footer-copyright">
+                    &copy; 2026 Toyo Toys. WWE is a trademark of WWE, Inc.
+                </div>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            mirror: false,
+            offset: 100,
+            disable: 'mobile' // Disable on mobile for better performance
+        });
+
+        // Lenis Smooth Scroll - Disabled due to scrolling issues
+        // const lenis = new Lenis({
+        //     duration: 1.2,
+        //     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        //     smoothWheel: true
+        // });
+
+        // function raf(time) {
+        //     lenis.raf(time);
+        //     requestAnimationFrame(raf);
+        // }
+        // requestAnimationFrame(raf);
+
+        // Toggle OTT Menu
+        function toggleOTT() {
+            document.getElementById('ottDropdown').classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.ott-dropdown')) {
+                const ottDropdown = document.getElementById('ottDropdown');
+                if (ottDropdown) ottDropdown.classList.remove('active');
+            }
+        });
+
+        // Product Data with exact image paths
+        const products = [
+            { id: 1, name: "Roman Reigns Elite", brand: "ELITE", age: "8+ YEARS", price: 7000, priceDisplay: "PKR 7,000", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1hZT2sAEqqaetj8QhBXDNBH1CadeTgaZmXyhtCsMU6Q&s", description: "Authentic Tribal Chief figure with Universal Championship. 6-inch detailed articulation.", link: "product-info/card1.html" },
+            { id: 2, name: "John Cena Basic", brand: "BASIC", age: "6+ YEARS", price: 5040, priceDisplay: "PKR 5,040", image: "https://cdn.1001hobbies.com/2451278-large_default/mattel-matthvf92-wwe-ultimate-edition-john-cena-figure-15-cm.jpg", description: "Durable 'Never Give Up' action figure for hardcore play. Classic Cena attire.", link: "product-info/card2.html" },
+            { id: 3, name: "WWE Title Belt", brand: "CHAMPIONSHIP", age: "5+ YEARS", price: 11200, priceDisplay: "PKR 11,200", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9eSJ_3tCN4Y6xL4kM8D5UtxnQ6NwSRQVx0A&s", description: "Wearable kid-size replica of the WWE World Championship. Adjustable strap.", link: "product-info/card3.html" },
+            { id: 4, name: "Rey Mysterio Ultimate", brand: "ULTIMATE", age: "8+ YEARS", price: 8960, priceDisplay: "PKR 8,960", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQf-q92XNHL84JbneR7-ZS8Cgs8vr64ga1n0g&s", description: "High-flexibility figure for 619 and splashes. Includes mask and alternate hands.", link: "product-info/card4.html" },
+            { id: 5, name: "The Rock Elite", brand: "ELITE", age: "8+ YEARS", price: 7840, priceDisplay: "PKR 7,840", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWTkJ4jJdT24JDe7SxVK6KkQ7AUwsQgWW3xw&s", description: "The Most Electrifying Man with vest and interchangeable heads. People's Eyebrow included.", link: "product-info/card5.html" },
+            { id: 6, name: "Seth Rollins Elite", brand: "ELITE", age: "8+ YEARS", price: 6720, priceDisplay: "PKR 6,720", image: "https://static.thcdn.com/images/large/original//productimg/1600/1600/16758987-1745242290193152.jpg", description: "'The Visionary' with flamboyant gear and World Title. Stomp poseable.", link: "product-info/card6.html" },
+            { id: 7, name: "Brock Lesnar Ultimate", brand: "ULTIMATE", age: "8+ YEARS", price: 9800, priceDisplay: "PKR 9,800", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkYL9JxGHaA4dShbD6rOOQOBS6Nt378CdNSg&s", description: "The Beast Incarnate with ponytail scan and fight gloves. Suplex City ready.", link: "product-info/card7.html" },
+            { id: 8, name: "Cody Rhodes Elite", brand: "ELITE", age: "8+ YEARS", price: 7280, priceDisplay: "PKR 7,280", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTX5DvA3UmDJm7an10D82Kg--pV5Sx5Zy6VNw&s", description: "The American Nightmare with signature neck tattoo and weight belt. Dusty tribute.", link: "product-info/card8.html" },
+            { id: 9, name: "Undertaker Elite", brand: "ELITE", age: "8+ YEARS", price: 8400, priceDisplay: "PKR 8,400", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSV02uam9ny7a4shC_I39Pq5duwvGm7EL5hfQ&s", description: "The Deadman in classic black duster with hat and urn accessories. Rest in Peace.", link: "product-info/card9.html" },
+            { id: 10, name: "Randy Orton Elite", brand: "ELITE", age: "8+ YEARS", price: 6160, priceDisplay: "PKR 6,160", image: "https://tools.toywiz.com/_images/_webp/_products/lg/wweelite34randyorton.webp", description: "The Apex Predator with detailed tattoos and RKO articulation. Viper strike pose.", link: "product-info/card10.html" },
+            { id: 11, name: "Becky Lynch Elite", brand: "ELITE", age: "8+ YEARS", price: 6440, priceDisplay: "PKR 6,440", image: "https://m.media-amazon.com/images/I/71MsjIbSUFL._AC_UF894,1000_QL80_.jpg", description: "'The Man' with signature steampunk gear and title belt. Four Horsewomen collection.", link: "product-info/card11.html" },
+            { id: 12, name: "Triple H Ultimate", brand: "ULTIMATE", age: "8+ YEARS", price: 9240, priceDisplay: "PKR 9,240", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOdxYz1oc52lVHlT0D7949xPU4-aFxXYjFnQ&s", description: "The King of Kings with sledgehammer and water bottle. DX attire variant.", link: "product-info/card12.html" }
+        ];
+
+        // Filter Function
+        function filterProducts(category, btnElement) {
+            if (btnElement) {
+                document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                btnElement.classList.add('active');
+            }
+
+            const cards = document.querySelectorAll('.product-card');
+            const searchCat = category.toUpperCase().trim();
+
+            cards.forEach(card => {
+                const cardBrand = card.getAttribute('data-brand').toUpperCase().trim();
+
+                if (searchCat === 'ALL' || cardBrand === searchCat) {
+                    card.style.display = 'flex';
+                    card.classList.remove('aos-animate');
+                    setTimeout(() => card.classList.add('aos-animate'), 50);
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Cart System
+        let cart = JSON.parse(localStorage.getItem('toyoCart')) || [];
+
+        function saveCart() {
+            localStorage.setItem('toyoCart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function addToCart(productId, btnElement) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.name === product.name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    cartId: Date.now(),
+                    name: product.name,
+                    price: product.price,
+                    priceDisplay: product.priceDisplay,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+            
+            saveCart();
+
+            if (btnElement) {
+                const originalHTML = btnElement.innerHTML;
+                btnElement.classList.add('added');
+                btnElement.innerHTML = '<i class="fas fa-check"></i> Added!';
+                btnElement.disabled = true;
+
+                setTimeout(() => {
+                    btnElement.classList.remove('added');
+                    btnElement.innerHTML = originalHTML;
+                    btnElement.disabled = false;
+                }, 1500);
+            }
+
+            showNotification(`${product.name} added to cart! 🏆`);
+        }
+
+        function updateQuantity(cartId, change) {
+            const item = cart.find(item => item.cartId === cartId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(cartId);
+                } else {
+                    saveCart();
+                }
+            }
+        }
+
+        function removeFromCart(cartId) {
+            cart = cart.filter(item => item.cartId !== cartId);
+            saveCart();
+        }
+
+        function updateCartUI() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            if (cartCount) {
+                cartCount.textContent = totalItems;
+                cartCount.style.display = totalItems > 0 ? 'flex' : 'none';
+            }
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-trophy"></i>
+                        <p>Your cart is empty!</p>
+                        <small>Start building your WWE collection!</small>
+                    </div>`;
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">PKR ${item.price.toLocaleString()}</div>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn" onclick="updateQuantity(${item.cartId}, -1)">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateQuantity(${item.cartId}, 1)">+</button>
+                            </div>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${item.cartId})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+            
+            if (cartTotal) {
+                cartTotal.textContent = 'PKR ' + totalPrice.toLocaleString();
+            }
+        }
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('open');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showNotification('Your cart is empty!');
+                return;
+            }
+            showNotification('Proceeding to checkout...');
+        }
+
+        function showNotification(message) {
+            const existing = document.querySelector('.notification');
+            if (existing) existing.remove();
+            
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.style.cssText = 'position: fixed; top: 100px; right: -400px; background: var(--lego-yellow); color: black; padding: 20px 30px; border-radius: 12px; font-weight: 700; z-index: 4000; transition: right 0.4s ease; box-shadow: 0 0 20px rgba(255,215,0,0.5);';
+            notif.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            document.body.appendChild(notif);
+            
+            setTimeout(() => notif.style.right = '30px', 100);
+            setTimeout(() => {
+                notif.style.right = '-400px';
+                setTimeout(() => notif.remove(), 400);
+            }, 3000);
+        }
+
+        // Search System
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.product-card');
+            
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name').toLowerCase();
+                const brand = card.getAttribute('data-brand').toLowerCase();
+                
+                if (name.includes(query) || brand.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Render Products
+        function renderProducts() {
+            const container = document.getElementById('productContainer');
+            container.innerHTML = products.map((product, index) => `
+                <div class="product-card" 
+                     data-brand="${product.brand}" 
+                     data-name="${product.name}"
+                     data-aos="zoom-in" 
+                     data-aos-duration="800"
+                     data-aos-delay="${(index % 4) * 100}">
+                    <img src="${product.image}" alt="${product.name}" class="p-img">
+                    <span class="brand-badge">${product.brand}</span>
+                    <h3>${product.name}</h3>
+                    <p>${product.description}</p>
+                    <div class="price-tag">${product.priceDisplay}</div>
+                    <div class="card-actions">
+                        <a href="${product.link}" class="doc-link">SEE MORE</a>
+                        <button class="add-to-cart-btn" onclick="addToCart(${product.id}, this)">
+                            <i class="fas fa-cart-plus"></i> buy now
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // AI Chat System
+        function toggleAI() {
+            const window = document.getElementById('aiWindow');
+            if (window.style.display === 'none' || window.style.display === '') {
+                window.style.display = 'flex';
+                const chatBody = document.getElementById('aiBody');
+                if (chatBody.children.length <= 1) startChat();
+            } else {
+                window.style.display = 'none';
+            }
+        }
+
+        function addMessage(text, type = 'ai') {
+            const chatBody = document.getElementById('aiBody');
+            const msgDiv = document.createElement('p');
+            msgDiv.className = type === 'user' ? 'ai-msg user-msg' : 'ai-msg';
+            msgDiv.innerHTML = text;
+            chatBody.appendChild(msgDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function addOptions(options) {
+            const chatBody = document.getElementById('aiBody');
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'ai-options';
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.textContent = opt.text;
+                btn.onclick = () => handleSelection(opt.text, opt.action, optionsDiv);
+                optionsDiv.appendChild(btn);
+            });
+            chatBody.appendChild(optionsDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function startChat() {
+            const oldOptions = document.querySelector('.ai-options');
+            if (oldOptions) oldOptions.remove();
+            
+            setTimeout(() => {
+                addMessage("Hi! Main Toyo AI hoon. 🤖");
+                addMessage("Main aapki help kaise kar sakta hoon?");
+                
+                addOptions([
+                    { text: "🎁 Gift dhoond raha hoon", action: 'find_gift' },
+                    { text: "💰 Budget ke hisaab se", action: 'check_budget' },
+                    { text: "🔍 Categories dikhao", action: 'show_brands' }
+                ]);
+            }, 500);
+        }
+
+        function handleSelection(text, action, parentDiv) {
+            parentDiv.remove();
+            addMessage(text, 'user');
+            
+            setTimeout(() => {
+                switch(action) {
+                    case 'find_gift':
+                        addMessage("Great! Yeh gift kiske liye hai?");
+                        addOptions([
+                            { text: "Bachon ke liye (Kids)", action: 'gift_kids' },
+                            { text: "Collectors ke liye", action: 'gift_adults' }
+                        ]);
+                        break;
+
+                    case 'gift_kids':
+                        addMessage("Kids ke liye 'Basic' series best hai! Inmein play-value zyada hai.");
+                        addOptions([
+                            { text: "Basic Series dikhao", action: 'filter_basic' }
+                        ]);
+                        break;
+
+                    case 'gift_adults':
+                        addMessage("Adults ko detailed figures pasand aate hain. 'Elite' aur 'Ultimate' series best rahenge.");
+                        addOptions([
+                            { text: "Elite Collection", action: 'filter_elite' },
+                            { text: "Ultimate Edition", action: 'filter_ultimate' }
+                        ]);
+                        break;
+
+                    case 'check_budget':
+                        addMessage("Aapka budget range kya hai?");
+                        addOptions([
+                            { text: "Under 7,000 PKR", action: 'budget_low' },
+                            { text: "Under 10,000 PKR", action: 'budget_mid' },
+                            { text: "Premium (No Limit)", action: 'budget_high' }
+                        ]);
+                        break;
+
+                    case 'budget_low':
+                        filterByPrice(0, 7000);
+                        addMessage("Maine aapke liye budget-friendly figures filter kar diye hain! 👇");
+                        scrollToProducts();
+                        break;
+
+                    case 'budget_mid':
+                        filterByPrice(0, 10000);
+                        addMessage("Yeh rahe best mid-range figures! 👇");
+                        scrollToProducts();
+                        break;
+
+                    case 'budget_high':
+                        filterByPrice(10000, 500000);
+                        addMessage("Yeh hamare Premium aur Exclusive figures hain! 💎");
+                        scrollToProducts();
+                        break;
+
+                    case 'show_brands':
+                        addMessage("Kounsa category pasand karenge?");
+                        addOptions([
+                            { text: "Elite Series 🏆", action: 'filter_elite' },
+                            { text: "Ultimate Edition 👑", action: 'filter_ultimate' },
+                            { text: "Basic Series 🎯", action: 'filter_basic' }
+                        ]);
+                        break;
+
+                    case 'filter_elite':
+                        filterProducts('ELITE');
+                        addMessage("Elite Series figures load ho gaye hain!");
+                        scrollToProducts();
+                        break;
+
+                    case 'filter_ultimate':
+                        filterProducts('ULTIMATE');
+                        addMessage("Ultimate Edition figures load ho gaye hain!");
+                        scrollToProducts();
+                        break;
+                    
+                    case 'filter_basic':
+                        filterProducts('BASIC');
+                        addMessage("Basic Series figures load ho gaye hain!");
+                        scrollToProducts();
+                        break;
+
+                    case 'start_over':
+                        startChat();
+                        break;
+                }
+                
+                if (['filter_elite', 'filter_ultimate', 'filter_basic', 'budget_low', 'budget_mid', 'budget_high'].includes(action)) {
+                     setTimeout(() => {
+                         addOptions([{ text: "Kuch aur dhoondna hai?", action: 'start_over' }]);
+                     }, 1000);
+                }
+
+            }, 600);
+        }
+
+        function filterByPrice(min, max) {
+            const cards = document.querySelectorAll('.product-card');
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+
+            let found = false;
+            cards.forEach(card => {
+                const productName = card.getAttribute('data-name');
+                const productData = products.find(p => p.name === productName);
+                
+                if (productData && productData.price >= min && productData.price <= max) {
+                    card.style.display = 'flex';
+                    card.classList.remove('aos-animate');
+                    setTimeout(() => card.classList.add('aos-animate'), 50);
+                    found = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if(!found) addMessage("Is price range mein abhi koi figure nahi hai.");
+        }
+
+        function scrollToProducts() {
+            const container = document.getElementById('productContainer');
+            if(container) {
+                container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Event Listeners
+        document.getElementById('searchInput').addEventListener('input', performSearch);
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+
+        // Close cart when clicking outside
+        document.addEventListener('click', (e) => {
+            const cartSidebar = document.getElementById('cartSidebar');
+            const cartIcon = document.querySelector('.cart-icon');
+            if (cartSidebar && !cartSidebar.contains(e.target) && !cartIcon.contains(e.target) && !e.target.closest('.remove-item') && !e.target.closest('.quantity-btn')) {
+                cartSidebar.classList.remove('open');
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+            filterProducts('all', document.querySelector('.filter-btn.active'));
+        });
+    </script>
+</body>
+</html>

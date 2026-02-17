@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toyo Toys - Pakistan's #1 Toy Store | Marvel WWE LEGO Hot Wheels</title>
+    <meta name="description" content="Pakistan's #1 Toy Store - Marvel, WWE, LEGO, Hot Wheels. Free shipping on orders above PKR 5000. Authentic branded toys for all ages.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=1200">
+    <link rel="canonical" href="https://toyotoys.com/">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="STYLE.css">
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script> 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Schema Markup for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "Toyo Toys",
+      "description": "Pakistan's #1 Toy Store - Marvel, WWE, LEGO, Hot Wheels",
+      "url": "https://toyotoys.com",
+      "logo": "https://toyotoys.com/logo.png",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+92-300-1234567",
+        "contactType": "Customer Service"
+      }
+    }
+    </script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="logo-container">
+            <a href="/index.html" class="logo" aria-label="Toyo Toys Home">
+                <span class="logo-main">🎮 TOYO</span>
+                <span class="logo-tag">TOYS</span>
+            </a>
+            <div class="nav-location" onclick="alert('Location picker coming soon!')">
+                <i class="fas fa-map-marker-alt"></i>
+                <div class="nav-location-text">
+                    <span class="nav-line-1">Deliver to</span>
+                    <span class="nav-line-2" id="glow-ingress-line2">Karachi</span>
+                </div>
+            </div>
+        </div>
+
+        <nav aria-label="Main navigation" id="main-nav">
+            <ul id="main-nav-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="wwe/wwe.html">WWE</a></li>
+                <li><a href="/marvels/index.html">Marvel</a></li>
+                <li><a href="lego/lego.htm">LEGO</a></li>
+                <li><a href="HOT WHEELS/index.html">Hot Wheels</a></li>
+                <li><a href="contact2.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <button id="search-btn" aria-label="Search" onclick="toggleSearch()">
+                <i class="fas fa-search"></i>
+            </button>
+            
+           <div class="ott-dropdown" id="ottDropdown">
+        <button class="ott-trigger" onclick="toggleOTT()">
+            <i class="fas fa-th-large"></i> Collections
+        </button>
+         <div class="ottBOX">
+                    <div class="setOTT" onclick="window.location.href='/marvels/index.html'">
+                        <img src="https://images.alphacoders.com/695/695898.jpg" class="setOTT-img" alt="Marvel Collection">
+                    </div>
+                    <div class="setOTT" onclick="window.location.href='/wwe/wwe.html'">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmh6QvQgh-MFjv2QG8iuAXdCYfDvMqPPq2xg&s" class="setOTT-img" alt="WWE Collection">
+                    </div>
+                    <div class="setOTT" onclick="window.location.href='/lego/lego.htm'">
+                        <img src="https://advertising.walmart.com/thunder/assets/media-service/wcnp-prod/images/c8b688e8-8c3c-494a-ad17-ef1d2d5a9fb0/36f3a755-58cd-4872-af75-175cf04b3871.jpeg" class="setOTT-img" alt="LEGO Collection">
+                    </div>
+                    <div class="setOTT" onclick="window.location.href='/HOT WHEELS/index.html'">
+                        <img src="https://www.highreshdwallpapers.com/wp-content/uploads/2012/06/Lego-Logo-Wallpaper.jpg" class="setOTT-img" alt="Hot Wheels Collection">
+                    </div>
+                </div>
+    </div>
+
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav-list">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Search Overlay -->
+    <div id="search-wrapper">
+        <div class="search-content">
+            <input type="text" id="search-input" placeholder="Search toys..." onkeyup="handleSearch(event)">
+            <button id="close-search" onclick="toggleSearch()"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="search-results" class="search-results"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-modern">
+        <div class="hero-container">
+            <div class="hero-text-box" data-aos="fade-right">
+                <span class="neon-badge">🚀 NEW ARRIVALS</span>
+                <h1>LEVEL UP YOUR <br> <span class="neon-glitch">PLAYTIME</span></h1>
+                <p>Experience the ultimate collection of Marvel, WWE, and Lego masterpieces. Built for fans, designed for fun.</p>
+                
+                <div class="hero-buttons">
+    <p class="main-btn" style="
+        color: #000; 
+        display: inline-flex; 
+        align-items: center; 
+        gap: 10px; 
+        font-weight: bold; 
+        text-transform: uppercase;
+       
+        cursor: pointer;">
+        
+        <i class="fas fa-shopping-cart"></i> 
+        
+        Shop Now
+    </p>
+</div>
+                
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <h3>500+</h3>
+                        <p>Premium Toys</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>100%</h3>
+                        <p>Original Brands</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual-box" data-aos="fade-left">
+                <div class="glow-circle-bg"></div>
+                <div class="hero-slider-container">
+                    <img src="hero img 1.png" class="floating-hero-img active-slide" alt="Iron Man MK-85 Action Figure" loading="eager" width="500" height="500">
+                    <img src="hero img 2.png" class="floating-hero-img" alt="WWE Championship Belt" loading="lazy" width="500" height="500">
+                    <img src="hero img 3.png" class="floating-hero-img" alt="LEGO Star Wars Set" loading="lazy" width="500" height="500">
+                </div>
+                <div class="float-card card-1">
+                    <i class="fas fa-star"></i> 4.9 Rating
+                </div>
+                <div class="float-card card-2">
+                    <i class="fas fa-bolt"></i> Fast Delivery
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-section">
+        <div class="marquee-content">
+            <span>⚡ PREMIUM QUALITY</span> <i class="fas fa-circle"></i>
+            <span>⚡ FREE SHIPPING ON ORDERS PKR 5000+</span> <i class="fas fa-circle"></i>
+            <span>⚡ OFFICIAL MARVEL MERCH</span> <i class="fas fa-circle"></i>
+            <span>⚡ 100% ORIGINAL BRANDS</span> <i class="fas fa-circle"></i>
+            <span>⚡ EASY RETURNS</span> <i class="fas fa-circle"></i>
+            <span>⚡ PREMIUM QUALITY</span> <i class="fas fa-circle"></i>
+            <span>⚡ FREE SHIPPING ON ORDERS PKR 5000+</span> <i class="fas fa-circle"></i>
+            <span>⚡ OFFICIAL MARVEL MERCH</span> <i class="fas fa-circle"></i>
+        </div>
+    </div>
+
+    <!-- Shop by Age -->
+    <section class="shop-by-age-section">
+        <div class="section-header-center">
+            <h2 class="neon-heading-static">FIND THE PERFECT GIFT</h2>
+            <p>Select the age group to explore curated toys</p>
+        </div>
+
+        <div class="age-grid-container">
+            <div class="age-card" onclick="openAgeModal('toddler')">
+                <div class="age-visual">
+                    <img src="https://m.media-amazon.com/images/I/51UHuaQCL-L._SL500_.jpg" alt="Toys for Toddlers 0-2 years" loading="lazy">
+                    <div class="age-overlay"></div>
+                    <span class="age-number">0-2</span>
+                </div>
+                <h3>Toddlers</h3>
+                <p>Soft & Safe</p>
+                <button class="view-age-btn">View More</button>
+            </div>
+
+            <div class="age-card" onclick="openAgeModal('preschool')">
+                <div class="age-visual">
+                    <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=500&q=80" alt="Toys for Preschool 3-5 years" loading="lazy">
+                    <div class="age-overlay"></div>
+                    <span class="age-number">3-5</span>
+                </div>
+                <h3>Preschool</h3>
+                <p>Creative Fun</p>
+                <button class="view-age-btn">View More</button>
+            </div>
+
+            <div class="age-card" onclick="openAgeModal('school')">
+                <div class="age-visual">
+                    <img src="https://odeez.pk/cdn/shop/articles/Gemini_Generated_Image_xmvxx6xmvxx6xmvx.png?v=1765809212" alt="Toys for School Kids 6-9 years" loading="lazy">
+                    <div class="age-overlay"></div>
+                    <span class="age-number">6-9</span>
+                </div>
+                <h3>School Kids</h3>
+                <p>Action & Adventure</p>
+                <button class="view-age-btn">View More</button>
+            </div>
+
+            <div class="age-card" onclick="openAgeModal('teen')">
+                <div class="age-visual">
+                    <img src="https://www.goodplayguide.com/wp-content/uploads/2024/11/The-Embarrassment-of-Playing-with-Toys-Encouraging-Pre-Teens-to-Keep-Playing-Why-Play-Matters-for-Older-Children-.png" alt="Toys for Teens 10+ years" loading="lazy">
+                    <div class="age-overlay"></div>
+                    <span class="age-number">10+</span>
+                </div>
+                <h3>Teens & Collectors</h3>
+                <p>Complex Sets</p>
+                <button class="view-age-btn">View More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Age Modal -->
+    <div id="ageModalOverlay" class="age-modal-overlay" onclick="closeAgeModal(event)">
+        <div class="age-modal-content" onclick="event.stopPropagation()">
+            <span class="close-age-modal" onclick="closeAgeModal()">&times;</span>
+            <h2 id="modalTitle" class="neon-text">Selected Toys</h2>
+            <div class="modal-cards-grid" id="modalCardsContainer"></div>
+        </div>
+    </div>
+
+    <!-- Trending Section -->
+    <section class="trending-section">
+        <div class="section-header-center">
+            <h2 class="neon-heading-static">TRENDING RIGHT NOW</h2>
+            <p>Top picks across the store — handpicked by Toyo's curators.</p>
+        </div>
+
+        <div class="trending-grid">
+            <!-- Marvel -->
+   <article class="trending-card" data-aos="zoom-in" data-aos-duration="700" data-aos-delay="100">
+    <span class="vline-left"></span>
+    <span class="vline-right"></span>
+    <span class="rotating-glow"></span>
+    <span class="inner-mask"></span>
+    
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfC5SKthFm8QtUZXzlbMhswIU3f-J8u12iag&s" alt="Iron Man MK-85 Electronic Helmet" loading="lazy" width="400" height="300">
+    
+    <div class="card-body">
+        <span class="brand">MARVEL</span>
+        <h4>Iron Man MK-85</h4>
+        <p class="muted">Electronic helmet & figure</p>
+        
+        <div class="card-cta">
+            <a href="/marvels/product-info/product-info1.html" class="doc-link">View</a>
+            
+            <button class="buy-now" 
+                    onclick="addToCart('Iron Man MK-85','PKR 23,800', 'https://images...')"
+                    style="display: inline-flex; align-items: center; gap: 8px; color: #000; text-shadow: 0 0 5px #fff;">
+                
+                <i class="fas fa-shopping-cart"></i>
+                Buy Now
+            </button>
+        </div>
+    </div>
+</article>
+
+            <article class="trending-card" data-aos="zoom-in" data-aos-duration="700" data-aos-delay="200">
+                <span class="vline-left"></span>
+                <span class="vline-right"></span>
+                <span class="rotating-glow"></span>
+                <span class="inner-mask"></span>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAVf18z5xrrLQabVgdxvvdDwj444KK4MX95Q&s" alt="Captain America Shield Replica" loading="lazy" width="400" height="300">
+                <div class="card-body">
+                    <span class="brand">HASBRO</span>
+                    <h4>Captain America Shield</h4>
+                    <p class="muted">Replica shield with straps</p>
+                    <div class="card-cta">
+                        <a href="/marvels/product-info/product-info2.html" class="doc-link">View</a>
+                        <button class="buy-now" onclick="addToCart('Captain America Shield','PKR 14,000', 'https://images.unsplash.com/photo-1563089145-599997674d42?w=200')">Buy Now</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="trending-card" data-aos="zoom-in" data-aos-duration="700" data-aos-delay="300">
+                <span class="vline-left"></span>
+                <span class="vline-right"></span>
+                <span class="rotating-glow"></span>
+                <span class="inner-mask"></span>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFg_rCU6yTdp_2bidcQLaLcmwHrhoH1At6yw&s" alt="Spider-Man No Way Home Figure" loading="lazy" width="400" height="300">
+                <div class="card-body">
+                    <span class="brand">HOT TOYS</span>
+                    <h4>Spider-Man No Way Home</h4>
+                    <p class="muted">Collectible 30+ articulation</p>
+                    <div class="card-cta">
+                        <a href="/marvels/product-info/product-info3.html" class="doc-link">View</a>
+                        <button class="buy-now" onclick="addToCart('Spider-Man No Way Home','PKR 33,600', 'https://images.unsplash.com/photo-1630713815140-23b031f75802?w=200')">Buy Now</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- WWE -->
+            <article class="trending-card" data-aos="zoom-in" data-aos-duration="700" data-aos-delay="400">
+                <span class="vline-left"></span>
+                <span class="vline-right"></span>
+                <span class="rotating-glow"></span>
+                <span class="inner-mask"></span>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1hZT2sAEqqaetj8QhBXDNBH1CadeTgaZmXyhtCsMU6Q&s" alt="Roman Reigns Elite Figure" loading="lazy" width="400" height="300">
+                <div class="card-body">
+                    <span class="brand">MATTEL</span>
+                    <h4>Roman Reigns Elite</h4>
+                    <p class="muted">The Tribal Chief figure</p>
+                    <div class="card-cta">
+                        <a href="/wwe/product-info/card1.html" class="doc-link">View</a>
+                        <button class="buy-now" onclick="addToCart('Roman Reigns Elite','PKR 7,000', 'https://images.unsplash.com/photo-1569511166187-97eb6e387e19?w=200')">Buy Now</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="trending-card" data-aos="zoom-in" data-aos-duration="700" data-aos-delay="500">
+                <span class="vline-left"></span>
+                <span class="vline-right"></span>
+                <span class="rotating-glow"></span>
+                <span class="inner-mask"></span>
+                <img src="https://cdn.1001hobbies.com/2451278-large_default/mattel-matthvf92-wwe-ultimate-edition-john-cena-figure-15-cm.jpg" alt="John Cena Basic Figure" loading="lazy" width="400" height="300">
+                <div class="card-body">
+                    <span class="brand">MATTEL</span>
+                    <h4>John Cena Basic</h4>
+                    <p class="muted">Durable action figure</p>
+                    <div class="card-cta">
+                        <a href="/wwe/product-info/card2.html" class="doc-link">View</a>
+                        <button class="buy-now" onclick="addToCart('John Cena Basic','PKR 5,040', 'https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=200')">Buy Now</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="trending-card" data-aos="zoom-in" data-aos-duration="700" data-aos-delay="600">
+                <span class="vline-left"></span>
+                <span class="vline-right"></span>
+                <span class="rotating-glow"></span>
+                <span class="inner-mask"></span>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWTkJ4jJdT24JDe7SxVK6KkQ7AUwsQgWW3xw&s" alt="The Rock Elite Figure" loading="lazy" width="400" height="300">
+                <div class="card-body">
+                    <span class="brand">MATTEL</span>
+                    <h4>The Rock Elite</h4>
+                    <p class="muted">Electrifying collector's figure</p>
+                    <div class="card-cta">
+                        <a href="/wwe/product-info/card5.html" class="doc-link">View</a>
+                        <button class="buy-now" onclick="addToCart('The Rock Elite','PKR 7,840', 'https://images.unsplash.com/photo-1535581652167-3d6693c0317f?w=200')">Buy Now</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="trending-card" data-aos="zoom-in" data-aos-duration="700" data-aos-delay="700">
+                <span class="vline-left"></span>
+                <span class="vline-right"></span>
+                <span class="rotating-glow"></span>
+                <span class="inner-mask"></span>
+                <img src="https://m.media-amazon.com/images/I/71MsjIbSUFL._AC_UF894,1000_QL80_.jpg" alt="Becky Lynch Elite Figure" loading="lazy" width="400" height="300">
+                <div class="card-body">
+                    <span class="brand">MATTEL</span>
+                    <h4>Becky Lynch Elite</h4>
+                    <p class="muted">Signature steampunk gear</p>
+                    <div class="card-cta">
+                        <a href="/wwe/product-info/card11.html" class="doc-link">View</a>
+                        <button class="buy-now" onclick="addToCart('Becky Lynch Elite','PKR 6,440', 'https://images.unsplash.com/photo-1608889475120-ea3e9c7b223f?w=200')">Buy Now</button>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Infinity Gauntlet -->
+            <article class="trending-card" data-aos="zoom-in" data-aos-duration="700" data-aos-delay="800">
+                <span class="vline-left"></span>
+                <span class="vline-right"></span>
+                <span class="rotating-glow"></span>
+                <span class="inner-mask"></span>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQW7zSZfJaez62NF6HPxzeS93oxrJYlC_aPw&s" alt="Infinity Gauntlet Electronic" loading="lazy" width="400" height="300">
+                <div class="card-body">
+                    <span class="brand">MARVEL</span>
+                    <h4>Infinity Gauntlet</h4>
+                    <p class="muted">1:1 electronic gauntlet</p>
+                    <div class="card-cta">
+                        <a href="/marvels/product-info/product-info8.html" class="doc-link">View</a>
+                        <button class="buy-now" onclick="addToCart('Infinity Gauntlet','PKR 35,000', 'https://images.unsplash.com/photo-1626278664285-f796b96180af?w=200')">Buy Now</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    
+
+    <!-- Why Choose Us -->
+    <div class="section-wrapper">
+        <h2 class="main-heading" data-aos="fade-down" data-aos-duration="1000">Why Toyo Toys is the Best?</h2>
+
+        <div class="cards-grid">
+            <div class="premium-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="0">
+                <div>
+                    <h3 class="card-title">Supreme Quality</h3>
+                    <p class="card-desc">Toys that survive every adventure. Built with high-grade materials for non-stop fun.</p>
+                </div>
+                <div class="icon-wrapper">
+                    <i class="fas fa-medal" style="font-size: 3rem; color: var(--neon-green);"></i>
+                </div>
+            </div>
+
+            <div class="premium-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+                <div>
+                    <h3 class="card-title">Safety Certified</h3>
+                    <p class="card-desc">100% Non-toxic and BPA-free. Every toy is safety-tested for your little ones.</p>
+                </div>
+                <div class="icon-wrapper">
+                    <i class="fas fa-shield-alt" style="font-size: 3rem; color: var(--neon-green);"></i>
+                </div>
+            </div>
+
+            <div class="premium-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                <div>
+                    <h3 class="card-title">Express Shipping</h3>
+                    <p class="card-desc">Why wait? We ship lightning-fast so the fun starts without any delay.</p>
+                </div>
+                <div class="icon-wrapper">
+                    <i class="fas fa-shipping-fast" style="font-size: 3rem; color: var(--neon-green);"></i>
+                </div>
+            </div>
+
+            <div class="premium-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                <div>
+                    <h3 class="card-title">Best Prices</h3>
+                    <p class="card-desc">Premium quality at unbeatable rates. Best value for your money, guaranteed.</p>
+                </div>
+                <div class="icon-wrapper">
+                    <i class="fas fa-tags" style="font-size: 3rem; color: var(--neon-green);"></i>
+                </div>
+            </div>
+
+            <div class="premium-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="350">
+                <div>
+                    <h3 class="card-title">Easy Returns</h3>
+                    <p class="card-desc">Not happy? No problem. Hassle-free returns because we care about your satisfaction.</p>
+                </div>
+                <div class="icon-wrapper">
+                    <i class="fas fa-undo" style="font-size: 3rem; color: var(--neon-green);"></i>
+                </div>
+            </div>
+
+            <div class="premium-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                <div>
+                    <h3 class="card-title">Authentic Brands</h3>
+                    <p class="card-desc">No fakes, only originals. We deal with top global brands for genuine quality.</p>
+                </div>
+                <div class="icon-wrapper">
+                    <i class="fas fa-check-circle" style="font-size: 3rem; color: var(--neon-green);"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Tool -->
+    <div id="compareLayer" class="compare-overlay">
+        <span class="close-overlay" onclick="closeCompareTool()">&times;</span>
+        <div class="compare-container">
+            <h2>Toyo Comparison Hub</h2>
+            <p>Select two toys to see their features side-by-side</p>
+            
+            <div class="slots-wrapper">
+                <div class="slot" id="slot-1">
+                    <button class="add-btn" onclick="openPicker(1)">+ Add Toy</button>
+                </div>
+                <div class="vs-badge">VS</div>
+                <div class="slot" id="slot-2">
+                    <button class="add-btn" onclick="openPicker(2)">+ Add Toy</button>
+                </div>
+            </div>
+
+            <div class="slot-actions" id="slotActions" style="display: none;">
+                <button class="clear-btn" onclick="clearSlots()">Clear All</button>
+                <button class="swap-btn" onclick="swapSlots()"><i class="fas fa-exchange-alt"></i> Swap</button>
+            </div>
+
+            <table id="compareTable" style="display: none;">
+                <thead>
+                    <tr id="tableHead">
+                        <th>Features</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Product Picker Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePicker()">&times;</span>
+            <h3>Select a Toy to Compare</h3>
+            <div class="search-filter">
+                <input type="text" id="modalSearch" placeholder="Search toys..." onkeyup="filterModalToys()">
+                <select id="categoryFilter" onchange="filterModalToys()">
+                    <option value="all">All Categories</option>
+                    <option value="Marvel">Marvel</option>
+                    <option value="WWE">WWE</option>
+                    <option value="Hot Wheels">Hot Wheels</option>
+                    <option value="LEGO">LEGO</option>
+                </select>
+            </div>
+            <div id="modalList" class="product-grid-modal"></div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+            <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">PKR 0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Cart Toggle Button -->
+    <button class="cart-toggle-btn" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <!-- AI Assistant -->
+    <div class="toyo-ai-bot" id="toyoAI">
+        <div class="ai-chat-window" id="aiWindow">
+            <div class="ai-header">
+                <i class="fas fa-robot" style="font-size: 1.5rem; color: var(--neon-green);"></i>
+                <span>TOYO AI Assistant</span>
+                <button onclick="toggleAI()">×</button>
+            </div>
+            <div class="ai-body" id="aiBody">
+                <p class="ai-msg">Hi! Main TOYO AI hoon. Aapke liye perfect toy dhoondne mein help karun?</p>
+                <div class="ai-options">
+                    <button onclick="askAge()">Zaroor, Help karo!</button>
+                </div>
+            </div>
+        </div>
+        <button class="ai-trigger-btn" onclick="toggleAI()">
+            <i class="fas fa-robot"></i> <span>Ask TOYO AI</span>
+        </button>
+    </div>
+
+    <!-- Comparison Teaser -->
+    <section class="comparison-teaser">
+        <div class="teaser-container">
+            <div class="teaser-content">
+                <div class="badge">NEW FEATURE</div>
+                <h2>Confused? <span>Compare Toys!</span></h2>
+                <p>Side-by-side comparison of features, prices, and specs. Make the perfect choice every time.</p>
+                <button class="main-trigger-btn" onclick="openCompareTool()">Launch Comparison Tool</button>
+            </div>
+            <div class="teaser-visual">
+                <div class="toy-preview">
+                    <img src="hero img 1.png" class="float-img" alt="Toy 1">
+                    <div class="vs-circle">VS</div>
+                    <img src="hero img 2.png" class="float-img" alt="Toy 2">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+
+                <div class="footer-brand" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="footer-logo">
+                        <i class="fas fa-gamepad"></i>
+                        <span>TOYO<span>TOYS</span></span>
+                    </div>
+                    <p class="footer-tagline">Your ultimate destination for premium toys</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" data-aos="zoom-in" data-aos-delay="100"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" data-aos="zoom-in" data-aos-delay="200"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" data-aos="zoom-in" data-aos-delay="300"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link" data-aos="zoom-in" data-aos-delay="400"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <div class="link-column" data-aos="fade-up" data-aos-delay="200" data-aos-duration="800">
+                        <h4>Shop</h4>
+                        <ul>
+                            <li><a href="#products">New Arrivals</a></li>
+                            <li><a href="#trending">Best Sellers</a></li>
+                            <li><a href="marvels/index.html">Marvel Collection</a></li>
+                            <li><a href="wwe/wwe.html">WWE Figures</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="link-column" data-aos="fade-up" data-aos-delay="400" data-aos-duration="800">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="contact2.html">Contact Us</a></li>
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Shipping Info</a></li>
+                            <li><a href="#">Returns</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="link-column" data-aos="fade-up" data-aos-delay="600" data-aos-duration="800">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press</a></li>
+                            <li><a href="#">Affiliates</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-newsletter" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                    <h4>Join the Fun</h4>
+                    <p>Subscribe for exclusive drops & offers</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-divider" data-aos="fade-in" data-aos-duration="1500"></div>
+
+            <div class="footer-bottom" data-aos="flip-up" data-aos-duration="1000" data-aos-offset="0">
+                <div class="footer-payment">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fas fa-university"></i>
+                </div>
+
+                <div class="footer-copyright">
+                    <p>&copy; 2024 Toyo Toys. All rights reserved.</p>
+                </div>
+
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+
+        <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" data-aos="fade-left" data-aos-offset="100">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+    </footer>
+      <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+
+    
+    <script>
+        // Initialize AOS
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 100
+            });
+            
+            // Initialize Cart
+            updateCartUI();
+            
+            // Hero Slider
+            initHeroSlider();
+        });
+
+        // ===== HERO SLIDER =====
+        function initHeroSlider() {
+            const slides = document.querySelectorAll('.floating-hero-img');
+            let current = 0;
+            
+            setInterval(() => {
+                slides[current].classList.remove('active-slide');
+                current = (current + 1) % slides.length;
+                slides[current].classList.add('active-slide');
+            }, 4000);
+        }
+
+        // ===== MOBILE MENU =====
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('main-nav');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            nav.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', hamburger.classList.contains('active'));
+        });
+
+        // ===== SEARCH FUNCTIONALITY =====
+        function toggleSearch() {
+            const wrapper = document.getElementById('search-wrapper');
+            wrapper.classList.toggle('active');
+            if (wrapper.classList.contains('active')) {
+                document.getElementById('search-input').focus();
+            }
+        }
+
+        function handleSearch(e) {
+            if (e.key === 'Enter') {
+                const query = e.target.value.toLowerCase();
+                if (query) {
+                    // Search in toyData
+                    const results = toyData.filter(toy => 
+                        toy.name.toLowerCase().includes(query) || 
+                        toy.category.toLowerCase().includes(query)
+                    );
+                    displaySearchResults(results);
+                }
+            }
+        }
+
+        function displaySearchResults(results) {
+            const container = document.getElementById('search-results');
+            if (results.length === 0) {
+                container.innerHTML = '<p class="no-results">No toys found</p>';
+                return;
+            }
+            
+            container.innerHTML = results.map(toy => `
+                <div class="search-result-item" onclick="addToCart('${toy.name}', '${toy.price}', '${toy.img}'); toggleSearch();">
+                    <img src="${toy.img}" alt="${toy.name}">
+                    <div>
+                        <h4>${toy.name}</h4>
+                        <p>${toy.price}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ===== OTT DROPDOWN =====
+        function toggleOTT() {
+            document.getElementById('ottDropdown').classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.ott-dropdown')) {
+                document.getElementById('ottDropdown').classList.remove('active');
+            }
+        });
+
+        // ===== AGE MODAL =====
+        const ageToyData = {
+            'toddler': [
+                { name: "LEGO Duplo Set 1", price: "PKR 7,000", img: "https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?w=300" },
+                { name: "LEGO Duplo Set 2", price: "PKR 8,400", img: "https://images.unsplash.com/photo-1560969184-10fe8719e047?w=300" },
+                { name: "Soft Building Blocks", price: "PKR 5,600", img: "https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=300" },
+                { name: "Musical Toy Piano", price: "PKR 4,200", img: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=300" },
+            
+            ],
+            'preschool': [
+                { name: "LEGO Classic Box", price: "PKR 14,000", img: "https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?w=300" },
+                { name: "WWE Roman Reigns", price: "PKR 5,600", img: "https://images.unsplash.com/photo-1569511166187-97eb6e387e19?w=300" },
+                { name: "Hot Wheels Track", price: "PKR 8,400", img: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=300" },
+                { name: "Marvel Iron Man", price: "PKR 7,000", img: "https://images.unsplash.com/photo-1635805737707-575885ab0820?w=300" }
+            ],
+            'school': [
+                { name: "Hot Wheels 10-Pack", price: "PKR 9,800", img: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=300" },
+                { name: "WWE John Cena", price: "PKR 8,400", img: "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=300" },
+                { name: "Marvel Captain America", price: "PKR 9,800", img: "https://images.unsplash.com/photo-1563089145-599997674d42?w=300" },
+                { name: "LEGO City Police", price: "PKR 12,600", img: "https://images.unsplash.com/photo-1560969184-10fe8719e047?w=300" },
+                
+            ],
+            'teen': [
+                { name: "LEGO Technic Car", price: "PKR 56,000", img: "https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?w=300" },
+                { name: "Hot Wheels Premium", price: "PKR 25,200", img: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=300" },
+                { name: "Marvel Thanos Gauntlet", price: "PKR 22,400", img: "https://images.unsplash.com/photo-1626278664285-f796b96180af?w=300" },
+                { name: "LEGO Star Wars", price: "PKR 42,000", img: "https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?w=300" }
+            ]
+        };
+
+function openAgeModal(category) {
+            const modal = document.getElementById('ageModalOverlay');
+            const container = document.getElementById('modalCardsContainer');
+            const title = document.getElementById('modalTitle');
+            
+            const toys = ageToyData[category];
+            title.innerText = category.toUpperCase() + " SPECIALS";
+            
+            container.innerHTML = toys.map(toy => `
+                <div class="mini-card">
+                    <div class="mini-card-image-container">
+                        <img src="${toy.img}" alt="${toy.name}" loading="lazy">
+                        <span class="mini-card-badge">New</span>
+                    </div>
+                    <div class="mini-card-content">
+                        <h4>${toy.name}</h4>
+                        <p class="price">${toy.price}</p>
+                        <button class="add-btn" onclick="addToCart('${toy.name}', '${toy.price}', '${toy.img}')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAgeModal(e) {
+            if (!e || e.target.id === 'ageModalOverlay' || e.target.className === 'close-age-modal') {
+                document.getElementById('ageModalOverlay').style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+// ===== SHOPPING CART SYSTEM =====
+
+// 1. Initialize cart
+let cart = JSON.parse(localStorage.getItem('toyoCart')) || [];
+
+// 2. Products Data (Yeh missing tha!)
+const products = [
+    { id: 1, name: "Iron Man MK-85", price: 23800, priceDisplay: "PKR 23,800", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfC5SKthFm8QtUZXzlbMhswIU3f-J8u12iag&s" },
+    { id: 2, name: "Captain America Shield", price: 14000, priceDisplay: "PKR 14,000", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAVf18z5xrrLQabVgdxvvdDwj444KK4MX95Q&s" },
+    { id: 3, name: "Spider-Man No Way Home", price: 33600, priceDisplay: "PKR 33,600", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFg_rCU6yTdp_2bidcQLaLcmwHrhoH1At6yw&s" },
+    { id: 4, name: "Infinity Gauntlet", price: 35000, priceDisplay: "PKR 35,000", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQW7zSZfJaez62NF6HPxzeS93oxrJYlC_aPw&s" },
+    { id: 12, name: "Roman Reigns Elite", price: 7000, priceDisplay: "PKR 7,000", image: "https://images.unsplash.com/photo-1569511166187-97eb6e387e19?w=300" },
+    { id: 13, name: "John Cena Basic", price: 5040, priceDisplay: "PKR 5,040", image: "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=300" },
+    { id: 15, name: "The Rock Elite", price: 7840, priceDisplay: "PKR 7,840", image: "https://images.unsplash.com/photo-1535581652167-3d6693c0317f?w=300" },
+    { id: 21, name: "Becky Lynch Elite", price: 6440, priceDisplay: "PKR 6,440", image: "https://m.media-amazon.com/images/I/71MsjIbSUFL._AC_UF894,1000_QL80_.jpg" }
+];
+
+// 3. Load Cart on Page Load
+document.addEventListener('DOMContentLoaded', () => {
+    updateCartUI();
+});
+
+// 4. Add to Cart (Fixed - Ab yeh 3 arguments handle karega)
+function addToCart(name, priceStr, img) {
+    // Price string se number nikaalo (e.g., "PKR 23,800" → 23800)
+    const priceNum = parseInt(priceStr.replace(/[^0-9]/g, ''));
+    
+    // Product dhoondo ya naya banao
+    let product = products.find(p => p.name === name);
+    
+    if (!product) {
+        // Agar products array mein nahi hai, toh temporary product banao
+        product = {
+            id: Date.now(), // Unique ID
+            name: name,
+            price: priceNum,
+            priceDisplay: priceStr,
+            image: img
+        };
+    }
+
+    // Check karo item pehle se hai kya
+    const existingItem = cart.find(item => item.name === name);
+    
+    if (existingItem) {
+       
+    } else {
+        cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            priceDisplay: product.priceDisplay,
+            img: product.image,
+            quantity: 1
+        });
+      
+    }
+    
+    saveCart();
+}
+
+// 5. Update Quantity
+function updateQuantity(productId, change) {
+    const item = cart.find(item => item.id === productId);
+    if (item) {
+        item.quantity += change;
+        if (item.quantity <= 0) {
+            removeFromCart(productId);
+        } else {
+            saveCart();
+        }
+    }
+}
+
+// 6. Remove Item
+function removeFromCart(productId) {
+    cart = cart.filter(item => item.id !== productId);
+    saveCart();
+    updateCartUI();
+}
+
+// 7. Save to LocalStorage
+function saveCart() {
+    localStorage.setItem('toyoCart', JSON.stringify(cart));
+    updateCartUI();
+}
+
+// 8. Update UI
+function updateCartUI() {
+    const cartItems = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+    
+    if (!cartItems || !cartCount || !cartTotal) return;
+    
+    // Total Items
+    const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCount.textContent = totalQty;
+    
+    // Total Price
+    const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    cartTotal.textContent = 'PKR ' + totalPrice.toLocaleString();
+
+    // Render Items
+    if (cart.length === 0) {
+        cartItems.innerHTML = `
+            <div class="empty-cart" style="text-align: center; padding: 40px 20px; color: #888;">
+                <i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 15px; display: block;"></i>
+                <p>Your cart is empty</p>
+            </div>`;
+    } else {
+        cartItems.innerHTML = cart.map(item => `
+            <div class="cart-item" style="display: flex; align-items: center; padding: 15px; border-bottom: 1px solid #333; gap: 15px;">
+                <img src="${item.img}" alt="${item.name}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px; background: #222;" onerror="this.src='https://placehold.co/60?text=IMG'">
+                
+                <div style="flex: 1;">
+                    <div style="color: white; font-weight: 600; margin-bottom: 4px;">${item.name}</div>
+                    <div style="color: #00ff88; font-size: 0.9rem;">${item.priceDisplay}</div>
+                    
+                    <div style="display: flex; align-items: center; margin-top: 8px; gap: 10px;">
+                        <button onclick="updateQuantity(${item.id}, -1)" style="background: #333; color: white; border: none; width: 28px; height: 28px; border-radius: 4px; cursor: pointer; font-weight: bold;">-</button>
+                        <span style="color: white; min-width: 20px; text-align: center;">${item.quantity}</span>
+                        <button onclick="updateQuantity(${item.id}, 1)" style="background: #333; color: white; border: none; width: 28px; height: 28px; border-radius: 4px; cursor: pointer; font-weight: bold;">+</button>
+                    </div>
+                </div>
+                
+                <button onclick="removeFromCart(${item.id})" style="background: transparent; border: none; color: #ff4444; cursor: pointer; padding: 8px;">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        `).join('');
+    }
+}
+
+// 9. Toggle Sidebar
+function toggleCart() {
+    const sidebar = document.getElementById('cartSidebar');
+    if (sidebar) {
+        sidebar.classList.toggle('open');
+        // CSS mein .cart-sidebar.open { transform: translateX(0); } hona chahiye
+    }
+}
+
+// 10. Checkout
+function checkout() {
+    if (cart.length === 0) {
+        showNotification('Cart is empty!');
+        return;
+    }
+    const total = document.getElementById('cartTotal').textContent;
+    alert(`Proceeding to checkout...\nTotal: ${total}`);
+}
+
+// 11. Notification
+function showNotification(msg) {
+    const existing = document.querySelector('.notification');
+    if (existing) existing.remove();
+
+    const notif = document.createElement('div');
+    notif.className = 'notification';
+    notif.innerHTML = `<i class="fas fa-check-circle"></i> ${msg}`;
+    notif.style.cssText = `
+        position: fixed;
+        bottom: 100px;
+        right: 20px;
+        background: linear-gradient(135deg, #00ff88, #00cc6a);
+        color: black;
+        padding: 15px 25px;
+        border-radius: 8px;
+        font-weight: 600;
+        z-index: 10000;
+        transform: translateX(400px);
+        transition: transform 0.3s ease;
+        box-shadow: 0 10px 30px rgba(0,255,136,0.3);
+    `;
+    document.body.appendChild(notif);
+
+    setTimeout(() => notif.style.transform = 'translateX(0)', 10);
+    setTimeout(() => {
+        notif.style.transform = 'translateX(400px)';
+        setTimeout(() => notif.remove(), 300);
+    }, 3000);
+}
+
+// 8. Sidebar Toggle
+function toggleCart() {
+    const sidebar = document.getElementById('cartSidebar');
+    if (sidebar) sidebar.classList.toggle('open'); // Ensure CSS has .open class
+}
+
+// 9. Checkout
+function checkout() {
+    if (cart.length === 0) {
+        showNotification('Cart is empty!');
+        return;
+    }
+    const total = document.getElementById('cartTotal').textContent;
+    alert(`Checkout Process...\nTotal to pay: ${total}`);
+}
+
+// 10. Notification Toast
+function showNotification(msg) {
+    // Purana notification hatao agar hai
+    const existing = document.querySelector('.notification');
+    if (existing) existing.remove();
+
+    const notif = document.createElement('div');
+    notif.className = 'notification';
+    notif.innerHTML = `<i class="fas fa-check-circle"></i> ${msg}`;
+    document.body.appendChild(notif);
+
+    // Animation classes
+    setTimeout(() => notif.classList.add('show'), 10);
+    setTimeout(() => {
+        notif.classList.remove('show');
+        setTimeout(() => notif.remove(), 300);
+    }, 3000);
+}
+        // ===== COMPARISON TOOL =====
+        let currentSlot = null;
+        let selectedToys = { slot1: null, slot2: null };
+
+        const toyData = [
+            { id: 1, category: "Marvel", name: "Iron Man MK-85", price: "PKR 23,800", brand: "MARVEL STUDIOS", material: "Die-cast Metal", weight: "800g", battery: "Yes", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfC5SKthFm8QtUZXzlbMhswIU3f-J8u12iag&s" },
+            { id: 2, category: "Marvel", name: "Captain America Shield", price: "PKR 14,000", brand: "HASBRO TOYS", material: "ABS Plastic", weight: "1.2kg", battery: "No", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAVf18z5xrrLQabVgdxvvdDwj444KK4MX95Q&s" },
+            { id: 3, category: "Marvel", name: "Spider-Man No Way Home", price: "PKR 33,600", brand: "HOT TOYS", material: "Fabric/PVC", weight: "600g", battery: "No", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFg_rCU6yTdp_2bidcQLaLcmwHrhoH1At6yw&s" },
+            { id: 4, category: "Marvel", name: "Thor Mjolnir Hammer", price: "PKR 12,600", brand: "MATTEL", material: "Hard Plastic", weight: "900g", battery: "Yes", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrKpVGUl3OIl3K6I1X9Pbzlwe9BoT3T8Ef1g&s" },
+            { id: 5, category: "Marvel", name: "Black Panther Claw", price: "PKR 8,400", brand: "MARVEL STUDIOS", material: "Soft PVC", weight: "350g", battery: "No", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkgQfZNfLe2CqTy6Wu7c-ak27EljGXF2sitA&s" },
+            { id: 6, category: "Marvel", name: "Hulk Smash Fists", price: "PKR 7,000", brand: "HASBRO TOYS", material: "Foam", weight: "500g", battery: "No", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJvm9CnJzfzDkgDDllHHyhxZniTh2VcERJJQ&s" },
+            { id: 7, category: "Marvel", name: "Black Widow Figure", price: "PKR 50,400", brand: "HOT TOYS", material: "Fabric/Resin", weight: "400g", battery: "No", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRoDqrLLE5u_A_xLrPNXJlJc-8KbfAxttqTw&s" },
+            { id: 8, category: "Marvel", name: "Infinity Gauntlet", price: "PKR 28,000", brand: "MARVEL STUDIOS", material: "PVC/Electronics", weight: "1.5kg", battery: "Yes", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTf2FulV_tgHs75XsiTOj7plm6bxW-bq9KlIA&s" },
+            { id: 9, category: "Marvel", name: "Dancing Baby Groot", price: "PKR 14,000", brand: "MATTEL", material: "Plastic", weight: "Varies", battery: "Yes", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpPlswZF5LWiHBZWBMLNLluYe-yYAzoelm_A&s" },
+            { id: 10, category: "Marvel", name: "Ant-Man Tech Helmet", price: "PKR 21,000", brand: "HASBRO", material: "Plastic", weight: "Varies", battery: "Yes", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGzf_RXKFJV9rELG4FvunPLaB8D_0DRwEtMg&s" },
+            { id: 11, category: "Marvel", name: "Scarlet Witch (Multiverse)", price: "PKR 49,000", brand: "HOT TOYS", material: "Fabric/Resin", weight: "400g", battery: "No", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyEXclQiqExRfltK1P-e8PjJ-yChFHodtyWA&s" },
+            { id: 12, category: "WWE", name: "Roman Reigns Elite", price: "PKR 7,000", brand: "MATTEL", material: "Vinyl/Plastic", weight: "450g", battery: "No", img: "https://images.unsplash.com/photo-1569511166187-97eb6e387e19?w=300" },
+            { id: 13, category: "WWE", name: "John Cena Basic", price: "PKR 5,040", brand: "MATTEL", material: "Plastic", weight: "400g", battery: "No", img: "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=300" },
+            { id: 14, category: "WWE", name: "WWE Title Belt", price: "PKR 11,200", brand: "WWE SHOP", material: "Faux Leather", weight: "1.1kg", battery: "No", img: "https://images.unsplash.com/photo-1569511166187-97eb6e387e19?w=300" },
+            { id: 15, category: "WWE", name: "The Rock Elite", price: "PKR 7,840", brand: "MATTEL", material: "Vinyl", weight: "440g", battery: "No", img: "https://images.unsplash.com/photo-1535581652167-3d6693c0317f?w=300" },
+            { id: 16, category: "WWE", name: "Seth Rollins Elite", price: "PKR 6,720", brand: "MATTEL", material: "Vinyl/Plastic", weight: "390g", battery: "No", img: "https://images.unsplash.com/photo-1608889475120-ea3e9c7b223f?w=300" },
+            { id: 17, category: "WWE", name: "Brock Lesnar Ultimate", price: "PKR 9,800", brand: "MATTEL", material: "Vinyl/Plastic", weight: "450g", battery: "No", img: "https://images.unsplash.com/photo-1569511166187-97eb6e387e19?w=300" },
+            { id: 18, category: "WWE", name: "Cody Rhodes Elite", price: "PKR 7,280", brand: "MATTEL", material: "Vinyl/Plastic", weight: "440g", battery: "No", img: "https://images.unsplash.com/photo-1608889475120-ea3e9c7b223f?w=300" },
+            { id: 19, category: "WWE", name: "Undertaker Elite", price: "PKR 8,400", brand: "MATTEL", material: "Vinyl/Plastic", weight: "450g", battery: "No", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSV02uam9ny7a4shC_I39Pq5duwvGm7EL5hfQ&s" },
+            { id: 20, category: "WWE", name: "Randy Orton Elite", price: "PKR 6,160", brand: "MATTEL", material: "Vinyl/Plastic", weight: "440g", battery: "No", img: "https://tools.toywiz.com/_images/_webp/_products/lg/wweelite34randyorton.webp" },
+            { id: 21, category: "WWE", name: "Becky Lynch Elite", price: "PKR 6,440", brand: "MATTEL", material: "Vinyl/Plastic", weight: "390g", battery: "No", img: "https://m.media-amazon.com/images/I/71MsjIbSUFL._AC_UF894,1000_QL80_.jpg" },
+            { id: 22, category: "WWE", name: "Triple H Ultimate", price: "PKR 9,240", brand: "MATTEL", material: "Vinyl/Plastic", weight: "450g", battery: "No", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOdxYz1oc52lVHlT0D7949xPU4-aFxXYjFnQ&s" },
+            { id: 23, category: "Hot Wheels", name: "70 Plymouth Superbird", price: "PKR 2,100", brand: "HOT WHEELS", material: "Die-cast Metal", weight: "45g", battery: "No", img: "HOT WHEELS/CAR IMGS/CAR 1.png" },
+            { id: 24, category: "Hot Wheels", name: "Lucid Air Safari", price: "PKR 2,800", brand: "HOT WHEELS", material: "Die-cast Metal", weight: "50g", battery: "No", img: "HOT WHEELS/CAR IMGS/CAR 2.png" },
+            { id: 25, category: "Hot Wheels", name: "Porsche 911 GT3 RS", price: "PKR 3,200", brand: "HOT WHEELS", material: "Die-cast Metal", weight: "42g", battery: "No", img: "HOT WHEELS/CAR IMGS/CAR 3.png" },
+            { id: 26, category: "Hot Wheels", name: "Lucid Air Safari v2", price: "PKR 2,800", brand: "HOT WHEELS", material: "Die-cast Metal", weight: "50g", battery: "No", img: "HOT WHEELS/CAR IMGS/CAR 4.png" },
+            { id: 27, category: "Hot Wheels", name: "67 Camaro STH", price: "PKR 4,500", brand: "HOT WHEELS", material: "Die-cast Metal", weight: "45g", battery: "No", img: "HOT WHEELS/CAR IMGS/CAR 5.png" },
+            { id: 28, category: "Hot Wheels", name: "Bone Shaker", price: "PKR 2,200", brand: "HOT WHEELS", material: "Die-cast Metal", weight: "40g", battery: "No", img: "HOT WHEELS/CAR IMGS/CAR 6.png" },
+            { id: 29, category: "Hot Wheels", name: "70 Plymouth Petty Blue", price: "PKR 2,600", brand: "HOT WHEELS", material: "Die-cast Metal", weight: "45g", battery: "No", img: "HOT WHEELS/CAR IMGS/CAR7.png" },
+            { id: 30, category: "Hot Wheels", name: "Tesla Cybertruck", price: "PKR 3,500", brand: "HOT WHEELS", material: "Die-cast Metal", weight: "55g", battery: "No", img: "HOT WHEELS/CAR IMGS/CAR 8.png" },
+            { id: 31, category: "Hot Wheels", name: "Nissan Skyline GT-R", price: "PKR 3,800", brand: "HOT WHEELS", material: "Die-cast Metal", weight: "44g", battery: "No", img: "HOT WHEELS/CAR IMGS/CAR 9.png" },
+            { id: 32, category: "Hot Wheels", name: "Twin Mill", price: "PKR 2,400", brand: "HOT WHEELS", material: "Die-cast Metal", weight: "40g", battery: "No", img: "HOT WHEELS/CAR IMGS/CAR 10.png" },
+            { id: 33, category: "Hot Wheels", name: "Lamborghini Revuelto", price: "PKR 4,200", brand: "HOT WHEELS", material: "Die-cast Metal", weight: "50g", battery: "No", img: "HOT WHEELS/CAR IMGS/CAR 11.png" },
+            { id: 34, category: "Hot Wheels", name: "20 Toyota Supra", price: "PKR 3,100", brand: "HOT WHEELS", material: "Die-cast Metal", weight: "45g", battery: "No", img: "HOT WHEELS/CAR IMGS/CAR 12.png" },
+            { id: 35, category: "LEGO", name: "Millennium Falcon™", price: "PKR 47,320", brand: "STAR WARS", material: "Plastic", weight: "Varies", battery: "No", img: "lego/images/card1-removebg-preview.png" },
+            { id: 36, category: "LEGO", name: "Medium Brick Box", price: "PKR 9,800", brand: "CLASSIC", material: "Plastic", weight: "Varies", battery: "No", img: "lego/images/card12-removebg-preview.png" },
+            { id: 37, category: "LEGO", name: "T-Rex Dinosaur Breakout", price: "PKR 22,120", brand: "JURASSIC WORLD", material: "Plastic", weight: "Varies", battery: "No", img: "lego/images/card3-removebg-preview.png" },
+            { id: 38, category: "LEGO", name: "T-Rex Dinosaur Breakout v2", price: "PKR 22,120", brand: "JURASSIC WORLD", material: "Plastic", weight: "Varies", battery: "No", img: "lego/images/card4-removebg-preview (1).png" },
+            { id: 39, category: "LEGO", name: "Lamborghini Sián FKP 37", price: "PKR 125,720", brand: "TECHNIC", material: "Plastic/Metal", weight: "Varies", battery: "No", img: "lego/images/card5-removebg-preview.png" },
+            { id: 40, category: "LEGO", name: "Police Station Chase", price: "PKR 16,800", brand: "LEGO CITY", material: "Plastic", weight: "Varies", battery: "No", img: "lego/images/card6-removebg-preview.png" },
+            { id: 41, category: "LEGO", name: "LEGO Flower Bouquet", price: "PKR 16,520", brand: "BOTANICAL", material: "Plastic", weight: "Varies", battery: "No", img: "lego/images/card7-removebg-preview (1).png" },
+            { id: 42, category: "LEGO", name: "Statue of Liberty", price: "PKR 33,320", brand: "ARCHITECTURE", material: "Plastic", weight: "Varies", battery: "No", img: "lego/images/card8-removebg-preview.png" },
+            { id: 43, category: "LEGO", name: "Hogwarts™ Castle", price: "PKR 131,320", brand: "HARRY POTTER", material: "Plastic", weight: "Varies", battery: "No", img: "lego/images/card8.webp" },
+            { id: 44, category: "LEGO", name: "Iron Man Armory", price: "PKR 24,920", brand: "MARVEL", material: "Plastic", weight: "Varies", battery: "No", img: "lego/images/card8.webp" },
+            { id: 45, category: "LEGO", name: "Medieval Castle", price: "PKR 27,720", brand: "CREATOR 3IN1", material: "Plastic", weight: "Varies", battery: "No", img: "lego/images/card10-removebg-preview.png" },
+            { id: 46, category: "LEGO", name: "Kai's Fire Dragon EVO", price: "PKR 8,120", brand: "NINJAGO", material: "Plastic", weight: "Varies", battery: "No", img: "lego/images/card11-removebg-preview.png" }
+        ];
+
+        function openCompareTool() {
+            document.getElementById('compareLayer').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCompareTool() {
+            document.getElementById('compareLayer').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function openPicker(slotNum) {
+            currentSlot = slotNum;
+            document.getElementById('productModal').style.display = 'block';
+            renderModalList(toyData);
+        }
+
+        function closePicker() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        function renderModalList(toys) {
+            const modalList = document.getElementById('modalList');
+            const categories = [...new Set(toys.map(t => t.category))];
+            
+            let html = '';
+            categories.forEach(cat => {
+                const catToys = toys.filter(t => t.category === cat);
+                html += `<div class="cat-separator">${cat}</div>`;
+                html += catToys.map(toy => `
+                    <div class="modal-item" onclick="selectToy(${toy.id})">
+                        <img src="${toy.img}" alt="${toy.name}" loading="lazy">
+                        <h4>${toy.name}</h4>
+                        <small>${toy.brand}</small>
+                        <p class="modal-price">${toy.price}</p>
+                    </div>
+                `).join('');
+            });
+            
+            modalList.innerHTML = html;
+        }
+
+        function filterModalToys() {
+            const search = document.getElementById('modalSearch').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            
+            let filtered = toyData;
+            
+            if (category !== 'all') {
+                filtered = filtered.filter(t => t.category === category);
+            }
+            
+            if (search) {
+                filtered = filtered.filter(t => 
+                    t.name.toLowerCase().includes(search) ||
+                    t.brand.toLowerCase().includes(search)
+                );
+            }
+            
+            renderModalList(filtered);
+        }
+
+        function selectToy(toyId) {
+            const toy = toyData.find(t => t.id === toyId);
+            if (!toy) return;
+            
+            selectedToys[`slot${currentSlot}`] = toy;
+            
+            const slotDiv = document.getElementById(`slot-${currentSlot}`);
+            slotDiv.innerHTML = `
+                <div class="slot-content">
+                    <img src="${toy.img}" alt="${toy.name}">
+                    <h4>${toy.name}</h4>
+                    <p>${toy.price}</p>
+                    <button class="change-btn" onclick="openPicker(${currentSlot})">Change</button>
+                </div>
+            `;
+            
+            document.getElementById('slotActions').style.display = 'flex';
+            updateCompareTable();
+            closePicker();
+        }
+
+        function clearSlots() {
+            selectedToys = { slot1: null, slot2: null };
+            document.getElementById('slot-1').innerHTML = '<button class="add-btn" onclick="openPicker(1)">+ Add Toy</button>';
+            document.getElementById('slot-2').innerHTML = '<button class="add-btn" onclick="openPicker(2)">+ Add Toy</button>';
+            document.getElementById('slotActions').style.display = 'none';
+            document.getElementById('compareTable').style.display = 'none';
+        }
+
+        function swapSlots() {
+            const temp = selectedToys.slot1;
+            selectedToys.slot1 = selectedToys.slot2;
+            selectedToys.slot2 = temp;
+            
+            // Re-render slots
+            if (selectedToys.slot1) {
+                const slot1 = document.getElementById('slot-1');
+                slot1.innerHTML = `
+                    <div class="slot-content">
+                        <img src="${selectedToys.slot1.img}" alt="${selectedToys.slot1.name}">
+                        <h4>${selectedToys.slot1.name}</h4>
+                        <p>${selectedToys.slot1.price}</p>
+                        <button class="change-btn" onclick="openPicker(1)">Change</button>
+                    </div>
+                `;
+            }
+            
+            if (selectedToys.slot2) {
+                const slot2 = document.getElementById('slot-2');
+                slot2.innerHTML = `
+                    <div class="slot-content">
+                        <img src="${selectedToys.slot2.img}" alt="${selectedToys.slot2.name}">
+                        <h4>${selectedToys.slot2.name}</h4>
+                        <p>${selectedToys.slot2.price}</p>
+                        <button class="change-btn" onclick="openPicker(2)">Change</button>
+                    </div>
+                `;
+            }
+            
+            updateCompareTable();
+        }
+
+        function updateCompareTable() {
+            const t1 = selectedToys.slot1;
+            const t2 = selectedToys.slot2;
+            
+            if (!t1 && !t2) {
+                document.getElementById('compareTable').style.display = 'none';
+                return;
+            }
+            
+            document.getElementById('compareTable').style.display = 'table';
+            
+            const features = [
+                { key: 'brand', label: 'Brand' },
+                { key: 'price', label: 'Price' },
+                { key: 'material', label: 'Material' },
+                { key: 'weight', label: 'Weight' },
+                { key: 'battery', label: 'Battery Required' }
+            ];
+            
+            const tableHead = document.getElementById('tableHead');
+            tableHead.innerHTML = `
+                <th>Features</th>
+                <th>${t1 ? t1.name : 'Select Toy 1'}</th>
+                <th>${t2 ? t2.name : 'Select Toy 2'}</th>
+            `;
+            
+            const tableBody = document.getElementById('tableBody');
+            tableBody.innerHTML = features.map(f => `
+                <tr>
+                    <td class="feature-label">${f.label}</td>
+                    <td>${t1 ? t1[f.key] : '-'}</td>
+                    <td>${t2 ? t2[f.key] : '-'}</td>
+                </tr>
+            `).join('');
+        }
+
+        // ===== AI ASSISTANT =====
+        function toggleAI() {
+            const window = document.getElementById('aiWindow');
+            window.style.display = window.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function askAge() {
+            addMessage("Zaroor! Help karo.", 'user');
+            setTimeout(() => {
+                addMessage("Sabse pehle, yeh toy kiske liye hai?");
+                addOptions([
+                    { text: "Boy (Action Lover)", action: 'boy' },
+                    { text: "Creative Kid (Builder)", action: 'creative' },
+                    { text: "Superhero Fan", action: 'hero' },
+                    { text: "Speed Racer (Car Lover)", action: 'racer' }
+                ]);
+            }, 500);
+        }
+
+        function addMessage(text, type = 'ai') {
+            const chatBody = document.getElementById('aiBody');
+            const msgDiv = document.createElement('p');
+            msgDiv.className = type === 'user' ? 'ai-msg user-msg' : 'ai-msg';
+            msgDiv.textContent = text;
+            chatBody.appendChild(msgDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function addOptions(options) {
+            const chatBody = document.getElementById('aiBody');
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'ai-options';
+            
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.textContent = opt.text;
+                btn.onclick = () => handleSelection(opt.text, opt.action, optionsDiv);
+                optionsDiv.appendChild(btn);
+            });
+            
+            chatBody.appendChild(optionsDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function handleSelection(text, action, parentDiv) {
+            parentDiv.remove();
+            addMessage(text, 'user');
+            
+            setTimeout(() => {
+                switch(action) {
+                    case 'boy':
+                        addMessage("Boys ke liye hamare paas WWE Figures best hain! 💪");
+                        addOptions([
+                            { text: "Haan, WWE dikhao", action: 'goto_wwe' },
+                            { text: "Nahi, kuch aur", action: 'start_over' }
+                        ]);
+                        break;
+                    case 'creative':
+                        addMessage("Creative bachon ke liye LEGO se behtar kuch nahi! 🧱");
+                        addOptions([
+                            { text: "Lego Sets dikhao", action: 'goto_lego' },
+                            { text: "Wapis shuru karo", action: 'start_over' }
+                        ]);
+                        break;
+                    case 'hero':
+                        addMessage("Superheroes? Hamare paas Marvels ka poora universe hai! 🦸‍♂️");
+                        addOptions([
+                            { text: "Marvels Collection", action: 'goto_marvel' },
+                            { text: "Start Over", action: 'start_over' }
+                        ]);
+                        break;
+                    case 'racer':
+                        addMessage("Speed Racer! Hamare paas HOT WHEELS ka ekdum fierce collection hai! 🏎️");
+                        addOptions([
+                            { text: "Haan, HOT WHEELS dikhao", action: 'goto_hotwheels' },
+                            { text: "Nahi, kuch aur", action: 'start_over' }
+                        ]);
+                        break;
+                    case 'goto_wwe':
+                        window.location.href = '/wwe/wwe.html';
+                        break;
+                    case 'goto_lego':
+                        window.location.href = '/lego/lego.htm';
+                        break;
+                    case 'goto_marvel':
+                        window.location.href = '/marvels/index.html';
+                        break;
+                    case 'goto_hotwheels':
+                        window.location.href = '/hot-wheels/index.html';
+                        break;
+                    case 'start_over':
+                        askAge();
+                        break;
+                }
+            }, 600);
+        }
+
+        function playDemo() {
+            showNotification('Demo video coming soon!');
+        }
+
+        // Close modals on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCompareTool();
+                closePicker();
+                closeAgeModal();
+                document.getElementById('search-wrapper').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
